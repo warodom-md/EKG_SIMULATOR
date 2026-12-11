@@ -414,6 +414,7 @@ canvas.ecg{display:block;width:100%;border-radius:6px;background:var(--paper)}
 .modal-card h2{font-size:22px;margin-bottom:3px;padding-right:26px}
 .m-sub{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-bottom:12px}
 .modal-card p{font-size:13.5px;line-height:1.6;color:var(--ink-2);margin-bottom:11px}
+.climit{display:block;margin-top:8px;padding:6px 10px;border-left:3px solid var(--warn);background:var(--surface-2);font-size:.92em;color:var(--ink-2)}
 .m-pearl{padding:11px 13px;background:var(--surface-2);border-left:3px solid var(--mcol,var(--rule-2));
   border-radius:0 7px 7px 0;margin-bottom:11px}
 .m-pearl .h{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
@@ -1757,6 +1758,7 @@ var RHYTHMS = [
   origin:'Right bundle branch',
   tags:['rSR&prime; in V1','Wide S in I and V6','QRS &ge;120 ms'],
   desc:'The right bundle does not conduct, so the right ventricle waits and is finally depolarised by muscle-to-muscle spread coming across from the left. Septal and left ventricular activation are entirely normal, which is why only the terminal part of the QRS is abnormal.',
+  limit:'Known limit of this simulator: the QRS on this tracing is about 85&ndash;90&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. Learn the width from real ECGs, not from this tracing.',
   pearl:'The first 60&nbsp;ms of the QRS is normal in RBBB &mdash; that is why you can still read the initial forces, and why RBBB does not by itself obscure infarction the way LBBB does.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -1785,6 +1787,7 @@ var RHYTHMS = [
   origin:'Right bundle + left anterior fascicle',
   tags:['RBBB pattern','Left axis','One fascicle left'],
   desc:'Two of the three subdivisions below the His bundle are out: the right bundle gives the terminal right-anterior forces and rSR&prime; in V1, while the blocked anterior fascicle swings the axis to the left. Everything now depends on the left posterior fascicle. This is much the commoner of the two combinations, because the anterior fascicle is thin, long and fed by a single artery.',
+  limit:'Known limit of this simulator: the QRS on this tracing is about 100&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. Learn the width from real ECGs, not from this tracing.',
   pearl:'Add first-degree AV block to this and people call it trifascicular &mdash; a misleading term, because the prolonged PR is usually nodal and says nothing about the surviving fascicle. Syncope in this patient is what should worry you, not the label.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -1792,6 +1795,7 @@ var RHYTHMS = [
   origin:'Right bundle + left posterior fascicle',
   tags:['RBBB pattern','Right axis','Rare combination'],
   desc:'The same principle with the other fascicle gone: terminal right-anterior forces from the bundle, but now the axis swings to the right because the inferoposterior wall is reached last. Only the left anterior fascicle is still conducting.',
+  limit:'Known limit of this simulator: the QRS on this tracing is about 80&ndash;90&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. Learn the width from real ECGs, not from this tracing.',
   pearl:'Far rarer than its partner, because the posterior fascicle is short, thick and dual-supplied &mdash; so when you do see it, the disease is usually extensive. Exclude the commoner causes of a rightward axis first: right ventricular hypertrophy, lateral infarction, pulmonary embolus and a tall thin chest.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -5812,7 +5816,7 @@ function paintCard(){
   $('title').innerHTML = hid ? 'What is this rhythm?' : R.label;
   $('desc').innerHTML = hid
     ? 'Work the strip in order: rate, regularity, P waves, the P&ndash;QRS relationship, PR, QRS width, then the ST segments and T waves. Drag on the strip to measure. Commit to an answer before you reveal.'
-    : R.desc;
+    : R.desc + (R.limit ? '<span class="climit">' + R.limit + '</span>' : '');   /* hidden in a quiz: it names the rhythm */
   $('pearl').innerHTML = hid ? 'Held back until you have committed to an answer.' : R.pearl;
   $('tags').innerHTML = hid ? '' : R.tags.map(function(t){
     return '<span class="tag '+R.tone+'">'+t+'</span>';
@@ -6091,8 +6095,12 @@ function openRhythmInfo(id){
    CHANGELOG
    Newest first. Kept in the file so the tool carries its own history.
 ===================================================================== */
-var APPVER = '2.0.31';
+var APPVER = '2.0.32';
 var CHANGELOG = [
+ { v:'2.0.32', d:'11 Dec 2026', t:'RBBB cards state the narrow QRS (no change to the tracing)', li:[
+   '<b>The three RBBB cards now carry a known-limit note.</b> The QRS on these tracings is narrower than the 120 ms or more of real complete RBBB: about 85&ndash;90 ms in RBBB, about 100 ms in RBBB + LAFB and about 80&ndash;90 ms in RBBB + LPFB. Learn the width from real ECGs. The note is hidden in quiz mode, because it names the rhythm.',
+   '<b>Why it is not fixed yet.</b> Human mapping studies were used to set how late the right ventricle may be activated in RBBB: the right side of the septum at about 45&ndash;70 ms and the last right-ventricular areas at about 110&ndash;135 ms (Fantoni et al. 2005, six patients with heart failure; Durrer et al. 1970, seven normal isolated hearts). Within these times, 45 combinations of slower septal and right-ventricular conduction widened RBBB to only about 105&ndash;110 ms on the tracing. Nothing was adopted. The model&rsquo;s right ventricle is probably too small, and a larger one is being planned.',
+   'The measuring program used for checking was also improved using real ECGs only (MIMIC-IV-ECG and PTB-XL). On ECGs kept aside for one final check, RBBB QRS values more than 30 ms from the ECG machine&rsquo;s fell from 44% to 7%. No new accuracy score has been calculated yet.' ] },
  { v:'2.0.31', d:'30 Nov 2026', t:'Accuracy scores withdrawn; right bundle branch block is still too narrow (no change to the tracing)', li:[
    '<b>The v2.0.28 &ldquo;wider RBBB&rdquo; claim is withdrawn.</b> It raised the model&rsquo;s own number from 113 to 143 ms but barely changed the tracing. <b>The visible QRS in RBBB still ends at about 85&ndash;90 ms, so it does not show the 120 ms or more given on its card.</b> At 100&ndash;140 ms its largest deflection is 0.06 mV, against a peak of 1.14 mV. RBBB + LAFB also has only small late deflections (0.05&ndash;0.06 mV, against 0.64 mV). RBBB + LPFB and WPW may also be too narrow, but this is not confirmed.',
    '<b>The PTB-XL and Challenge measurement scores are withdrawn.</b> They include 98.3%, 95.0% and 845 of 858, the Brugada-HUCA score, and the in-range scores and gains in all older entries. The checker did not measure the simulated QRS on the tracing. It used the time when the model&rsquo;s last heart-muscle patch is activated. That time also set where the waves, ST, T and axes were measured. The rate, PR and start of the QRS also came from the model. Where older entries give a QRS duration for the simulator, it is this activation time. The whole-beat shape scores compare the waveforms directly, so they do not have this problem.',
@@ -6302,7 +6310,7 @@ function openAccuracy(){
     '<p style="margin-top:12px"><b>Rhythms PTB-XL lacks (old scores, withdrawn).</b> ' + A.c21.rhythms + ' rhythm groups (early repolarisation, atrial tachycardia, atrial and ventricular pacing, PVCs, junctional, VT, second- and third-degree AV block, Mobitz I, Brugada type 1) are checked against 1,274 recordings from the PhysioNet/CinC Challenge 2021 and 19 from Brugada-HUCA, measured by this project&rsquo;s own wave measurer (unreliable for pacing and some wide-QRS rhythms, see Known limits): ' + A.c21.ok + ' of ' + A.c21.n + ' measurements in range (' + (100*A.c21.ok/A.c21.n).toFixed(1) + '%). P amplitude and PR are not yet scored there. Rate-controlled AF is checked on PTB-XL (90 of 90 in range; 88 before the QT checker changed in v2.0.28), and VF on its signal: its dominant frequency and amplitude fall inside the range of 68 real recordings.</p>' +
     '<p><b>Whole-beat shape.</b> Each rhythm&rsquo;s simulated beat is also compared, lead by lead, with the median of real PTB-XL beats: on the same test half the shape correlation averages ' + A.shape.qrs.toFixed(2) + ' for the QRS and ' + A.shape.stt.toFixed(2) + ' for the ST-T across 11 rhythms (1 would be identical).</p>' +
     '<p class="m-eyebrow" style="margin-top:14px">Known limits</p><ul>' +
-    '<li><b>RBBB is too narrow on the tracing.</b> Its visible QRS ends at about 85&ndash;90 ms, not 120 ms or more. RBBB + LAFB also has only small late deflections. RBBB + LPFB and WPW may also be too narrow, but this is not confirmed. <b>Activation time (model)</b> is not a QRS width.</li>' +
+    '<li><b>RBBB is too narrow on the tracing.</b> Its visible QRS ends at about 85&ndash;90 ms, not 120 ms or more. RBBB + LAFB also has only small late deflections. RBBB + LPFB is also too narrow, and RBBB + LAFB is about 100 ms. WPW may also be too narrow, but this is not confirmed. <b>Activation time (model)</b> is not a QRS width. Delaying the right ventricle within the times found by human mapping (Fantoni 2005; Durrer 1970) widened RBBB to only about 105&ndash;110 ms, so the cause is probably the model&rsquo;s small right ventricle. The RBBB cards now say so.</li>' +
     '<li><b>Our measuring program is unreliable for some ECGs.</b> Its QRS differed from the ECG machine&rsquo;s by more than 30 ms in 24 of 43 ventricular pacing ECGs, 66 of 149 RBBB, 5 of 16 RBBB + LPFB, 30 of 150 RBBB + LAFB, 3 of 20 WPW and 10 of 150 LBBB (0&ndash;2% of each other rhythm). Data: MIMIC-IV-ECG v1.0 (Gow et al., PhysioNet 2023, <a href="https://doi.org/10.13026/4nqg-sb35" target="_blank" rel="noopener">doi:10.13026/4nqg-sb35</a>, ODbL 1.0); PhysioNet (Pollard et al., Nature Health 2026, <a href="https://doi.org/10.1038/s44360-026-00096-z" target="_blank" rel="noopener">doi:10.1038/s44360-026-00096-z</a>). The app contains no MIMIC ECGs or patient data.</li>' +
     '<li><b>In-range percentages and scores out of 858 in the points below use the old, withdrawn method.</b></li>' +
     '<li><b>26 rhythms have no real reference yet</b> (AVRT, AIVR, Mobitz II, torsades, Brugada type 2, hyperkalaemia, pericarditis, PE, Wellens, RV, posterior and lateral MI, hypothermia and others). They are drawn from physiology but not yet checked against real recordings.</li>' +
