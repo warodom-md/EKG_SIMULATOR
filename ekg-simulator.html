@@ -851,6 +851,52 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
 .zth-hidden{display:none!important}
 @media print{.zth{display:none!important}}
 </style>
+<style id="bedside-skin">
+/* The shared look of the MED Library apps: slate neutrals, indigo for whatever is switched on, one typeface.
+   It comes last, so it wins over the older colours above. The colours of the drawings stay as they are. */
+:root{
+  --ground:#f1f5f9; --surface:#ffffff; --surface-2:#f8fafc; --surface-3:#e2e8f0;
+  --ink:#1e293b; --ink-2:#475569; --ink-3:#5b6b80;
+  --rule:#e2e8f0; --rule-2:#cbd5e1;
+  --acc:#4f46e5; --acc-wash:#eef2ff; --acc-line:#c7d2fe; --on-accent:#ffffff;
+  --shadow:0 0 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.14);
+  --caliper:#4f46e5;
+  --sans:"IBM Plex Sans","IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:var(--sans); --cond-f:var(--sans);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+  --ground:#0b1220; --surface:#151f32; --surface-2:#101a2b; --surface-3:#24324a;
+  --ink:#f1f5f9; --ink-2:#cbd5e1; --ink-3:#94a3b8;
+  --rule:#263449; --rule-2:#33435c;
+  --acc:#a5b4fc; --acc-wash:rgba(99,102,241,.14); --acc-line:rgba(99,102,241,.4); --on-accent:#0b1220;
+  --caliper:#a5b4fc;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0b1220; --surface:#151f32; --surface-2:#101a2b; --surface-3:#24324a;
+  --ink:#f1f5f9; --ink-2:#cbd5e1; --ink-3:#94a3b8;
+  --rule:#263449; --rule-2:#33435c;
+  --acc:#a5b4fc; --acc-wash:rgba(99,102,241,.14); --acc-line:rgba(99,102,241,.4); --on-accent:#0b1220;
+  --caliper:#a5b4fc;
+}
+:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+h1{font-weight:800;letter-spacing:0} h2,h3{letter-spacing:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.mast .by{font-size:13px;font-weight:600;color:var(--acc)}
+.panel{border-radius:12px}
+.zth,.zf-all{border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);box-shadow:var(--shadow);opacity:1}
+.zf-all{font-weight:700}
+.zf-all:hover{background:var(--surface-2);color:var(--ink)}
+body{font-variant-numeric:tabular-nums}
+.tcard,.modal-box{border-radius:12px}
+[data-zk]{border:1px solid color-mix(in srgb,var(--zk) 28%,var(--rule))!important}
+.logbtn,.betabtn,.themeswitch button,.seg button,.tog,.grp-h,.ivsec,.tag,.acc-t th,.readout .k,.tcard .loc,.tcard .pearl .h,.ecap{letter-spacing:0;text-transform:none}
+.logbtn,.seg button,.tog,.leadgrid button,.keys,.readout .k,.hlegend span,.tcard .loc,.tcard .pearl .h,.ivsec,.ivbtn span,.loopcap,.pbtn .rt,.cl-n,.cl-d{font-size:12px}
+.grp-h{font-size:12.5px} .tag{font-size:11px}
+.logbtn{border-color:var(--rule);border-radius:999px;font-weight:700}
+.seg button.on,.leadgrid button.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+</style>
 
 <div class="wrap">
 
@@ -6450,8 +6496,10 @@ function openRhythmInfo(id){
    CHANGELOG
    Newest first. Kept in the file so the tool carries its own history.
 ===================================================================== */
-var APPVER = '2.0.32';
+var APPVER = '2.0.33';
 var CHANGELOG = [
+ { v:'2.0.33', d:'24 Dec 2026', t:'Same look as the other MED Library apps (no change to the tracing)', li:[
+   'Colours, typeface, buttons and dark mode now match the other apps. The rhythms, tracings, heart drawing and measurements are unchanged.' ] },
  { v:'2.0.32', d:'11 Dec 2026', t:'RBBB cards state the narrow QRS (no change to the tracing)', li:[
    '<b>The three RBBB cards now carry a known-limit note.</b> The QRS on these tracings is narrower than the 120 ms or more of real complete RBBB: about 85&ndash;90 ms in RBBB, about 100 ms in RBBB + LAFB and about 80&ndash;90 ms in RBBB + LPFB. Learn the width from real ECGs. The note is hidden in quiz mode, because it names the rhythm.',
    '<b>Why it is not fixed yet.</b> Human mapping studies were used to set how late the right ventricle may be activated in RBBB: the right side of the septum at about 45&ndash;70 ms and the last right-ventricular areas at about 110&ndash;135 ms (Fantoni et al. 2005, six patients with heart failure; Durrer et al. 1970, seven normal isolated hearts). Within these times, 45 combinations of slower septal and right-ventricular conduction widened RBBB to only about 105&ndash;110 ms on the tracing. Nothing was adopted. The model&rsquo;s right ventricle is probably too small, and a larger one is being planned.',
