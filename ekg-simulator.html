@@ -2243,6 +2243,7 @@ var RHYTHMS = [
   origin:'Left anterior fascicle',
   tags:['Axis &minus;45° to &minus;90°','qR in aVL','rS in II, III, aVF'],
   desc:'The thin anterior fascicle fails, so the inferior wall is activated first through the posterior fascicle and the anterosuperior wall last and unopposed. The mean vector swings up and to the left. The ventricle is still entered through the His&ndash;Purkinje system, so the QRS stays under 120&nbsp;ms.',
+  limit:'Known limit of this simulator: the axis on this tracing is about 0&deg; (the panel, which uses the model&rsquo;s timing, shows about &minus;30&deg;), not the &minus;45&deg; to &minus;90&deg; that defines LAFB. Learn the axis from real ECGs, not from this tracing.',
   pearl:'Left axis deviation with a <i>narrow</i> QRS and no other cause is fascicular, not ventricular. Check the inferior leads for a small r before the S &mdash; an inferior infarct gives a Q there instead.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -2250,6 +2251,7 @@ var RHYTHMS = [
   origin:'Left posterior fascicle',
   tags:['Axis &gt;+90°','rS in I and aVL','qR in III'],
   desc:'The mirror image. The broad posterior fascicle is short, thick and dual-supplied, so it fails rarely; when it does, the anterosuperior wall goes first and the inferoposterior wall last, and the axis swings right.',
+  limit:'Known limit of this simulator: the axis on this tracing is about +35&deg; (the panel, which uses the model&rsquo;s timing, shows about +45&deg;), not the +90&deg; or more that defines LPFB. Learn the axis from real ECGs, not from this tracing.',
   pearl:'This is a diagnosis of exclusion. Right ventricular hypertrophy, lateral infarction, pulmonary embolus and a tall thin chest all produce right axis deviation and are all commoner than an isolated posterior fascicular block.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -2257,7 +2259,7 @@ var RHYTHMS = [
   origin:'Right bundle + left anterior fascicle',
   tags:['RBBB pattern','Left axis','One fascicle left'],
   desc:'Two of the three subdivisions below the His bundle are out: the right bundle gives the terminal right-anterior forces and rSR&prime; in V1, while the blocked anterior fascicle swings the axis to the left. Everything now depends on the left posterior fascicle. This is much the commoner of the two combinations, because the anterior fascicle is thin, long and fed by a single artery.',
-  limit:'Known limit of this simulator: the QRS on this tracing is about 100&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. Learn the width from real ECGs, not from this tracing.',
+  limit:'Known limit of this simulator: the QRS on this tracing is about 100&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. The axis on this tracing is about 0&deg; (the panel, which uses the model&rsquo;s timing, shows about &minus;35&deg;), not the &minus;45&deg; to &minus;90&deg; of real LAFB. Learn the width and the axis from real ECGs, not from this tracing.',
   pearl:'Add first-degree AV block to this and people call it trifascicular &mdash; a misleading term, because the prolonged PR is usually nodal and says nothing about the surviving fascicle. Syncope in this patient is what should worry you, not the label.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -2265,7 +2267,7 @@ var RHYTHMS = [
   origin:'Right bundle + left posterior fascicle',
   tags:['RBBB pattern','Right axis','Rare combination'],
   desc:'The same principle with the other fascicle gone: terminal right-anterior forces from the bundle, but now the axis swings to the right because the inferoposterior wall is reached last. Only the left anterior fascicle is still conducting.',
-  limit:'Known limit of this simulator: the QRS on this tracing is about 80&ndash;90&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. Learn the width from real ECGs, not from this tracing.',
+  limit:'Known limit of this simulator: the QRS on this tracing is about 80&ndash;90&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. The axis on this tracing is about +55&deg; (the panel, which uses the model&rsquo;s timing, shows about +60&deg;), not the +90&deg; or more of real LPFB. Learn the width and the axis from real ECGs, not from this tracing.',
   pearl:'Far rarer than its partner, because the posterior fascicle is short, thick and dual-supplied &mdash; so when you do see it, the disease is usually extensive. Exclude the commoner causes of a rightward axis first: right ventricular hypertrophy, lateral infarction, pulmonary embolus and a tall thin chest.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -6569,7 +6571,8 @@ var APPVER = '2.0.33';
 var CHANGELOG = [
  { v:'2.0.33', d:'24 Dec 2026', t:'Same look as the other MED Library apps (no change to the tracing)', li:[
    'Colours, typeface, buttons and dark mode now match the other apps. The rhythms, tracings, heart drawing and measurements are unchanged.',
-   'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.' ] },
+   'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.',
+   '<b>The four fascicular-block cards now say that their axis is wrong.</b> LAFB, LPFB and the two bifascicular patterns do not reach the axis that defines them. The note is hidden in quiz mode, and the Accuracy page lists the values.' ] },
  { v:'2.0.32', d:'11 Dec 2026', t:'RBBB cards state the narrow QRS (no change to the tracing)', li:[
    '<b>The three RBBB cards now carry a known-limit note.</b> The QRS on these tracings is narrower than the 120 ms or more of real complete RBBB: about 85&ndash;90 ms in RBBB, about 100 ms in RBBB + LAFB and about 80&ndash;90 ms in RBBB + LPFB. Learn the width from real ECGs. The note is hidden in quiz mode, because it names the rhythm.',
    '<b>Why it is not fixed yet.</b> Human mapping studies were used to set how late the right ventricle may be activated in RBBB: the right side of the septum at about 45&ndash;70 ms and the last right-ventricular areas at about 110&ndash;135 ms (Fantoni et al. 2005, six patients with heart failure; Durrer et al. 1970, seven normal isolated hearts). Within these times, 45 combinations of slower septal and right-ventricular conduction widened RBBB to only about 105&ndash;110 ms on the tracing. Nothing was adopted. The model&rsquo;s right ventricle is probably too small, and a larger one is being planned.',
@@ -6788,7 +6791,7 @@ function openAccuracy(){
     '<li><b>In-range percentages and scores out of 858 in the points below use the old, withdrawn method.</b></li>' +
     '<li><b>26 rhythms have no real reference yet</b> (AVRT, AIVR, Mobitz II, torsades, Brugada type 2, hyperkalaemia, pericarditis, PE, Wellens, RV, posterior and lateral MI, hypothermia and others). They are drawn from physiology but not yet checked against real recordings.</li>' +
     '<li><b>Brugada type 1</b> is checked on only 19 real recordings, all of which were used to choose its settings, so its 88% is optimistic. The dataset does not separate type 1 from type 2.</li>' +
-    '<li><b>LAFB axis</b> is about &minus;17&deg;, short of the &minus;45&deg; that defines LAFB clinically. This value also depends on the model&rsquo;s activation time.</li>' +
+    '<li><b>The axis is wrong in all four fascicular-block patterns.</b> Measured on the tracing, it is about 0&deg; in LAFB and in RBBB + LAFB (it should be &minus;45&deg; to &minus;90&deg;), about +35&deg; in LPFB and about +55&deg; in RBBB + LPFB (it should be +90&deg; to +180&deg;; Surawicz et al., AHA/ACCF/HRS 2009). The axis in the panel uses the model&rsquo;s activation time, so it differs by up to about 35&deg;. The four cards now say so.</li>' +
     '<li><b>LBBB</b> shows a small notch in V1 and V4; notched LBBB complexes do occur, but this one comes from the model.</li>' +
     '<li><b>Right-ventricular start</b> is about 16&ndash;20&nbsp;ms after the first left-ventricular activation; Durrer&rsquo;s isolated human hearts (1970) report 5&ndash;10&nbsp;ms. Moving it earlier matched Durrer but lowered the Challenge 2021 and Brugada-HUCA score from 844 to 818 of 858 (V3 amplitudes and II and aVF R&prime;), so the surface-ECG fit was kept. Only the abstract of Durrer was available, and isolated hearts conduct faster than hearts in the body.</li>' +
     '<li><b>CT heart</b> is one patient&rsquo;s anatomy, and the simulator&rsquo;s own mesh is smaller and simpler, so only part of it can be coloured (left ventricle 83%, left atrium 63%, right atrium and ventricle 46%, aorta none). It is a picture only and does not feed the tracing.</li>' +
