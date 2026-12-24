@@ -16,7 +16,8 @@ touching patches, read by each electrode from where it sits. The *Mesh* view in 
 The simulator was compared with real ECGs from PTB-XL (Wagner et al. 2020) and PTB-XL+ (Strodthoff et al.
 2023), both CC BY 4.0. **All earlier measurement scores were withdrawn on 30 November 2026 (v2.0.31).** They used
 the model's activation time, not a QRS measured on the tracing. The test half of PTB-XL was also not independent.
-There is no valid measurement score at the moment, and the QRS in right bundle branch block is still too narrow.
+Version 2.0.34 was checked once on 980 MIMIC-IV-ECG recordings kept aside for it and met all 23 limits set beforehand
+(12 rhythms). The frontal axis in the fascicular-block patterns is still wrong.
 See the *Accuracy* button. The app contains no PTB-XL or MIMIC-IV-ECG data.
 
 It is a teaching aid for healthcare professionals, not a diagnostic device and not a substitute for clinical judgement.
