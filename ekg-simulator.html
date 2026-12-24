@@ -1021,37 +1021,32 @@ h1{font-size:28px;line-height:1.2}
 @media (max-width:400px){.ivgrid{grid-template-columns:1fr}}
 @media (max-width:350px){.tile{font-size:10px}}
 @media print{.tiles{display:none}}
-/* Simple view: the rhythm, its tracing and little else. Detailed shows every control and note. */
-.viewseg{border-radius:10px;box-shadow:var(--shadow);background:var(--surface);flex:none}
-.viewseg button{min-height:34px;padding:7px 12px;font-weight:700}
-.exbtn{display:none}
-[data-view="simple"] .lab{display:flex;flex-direction:column;align-items:stretch}
-[data-view="simple"] .rail{order:2;position:static;max-height:none;overflow:visible;padding:0}
-[data-view="simple"] :is(.zf-all,#step,#restart,#modeSeg,.tb-slider,.sub,#ladderWrap,.calbar,.stripfoot,.headbits>.pill){display:none!important}
-[data-view="simple"] .tcard:not(.open):not(.hid){grid-template-columns:1fr}
-[data-view="simple"] .tcard:not(.open) :is(.pearl,.dtext),[data-view="simple"] .tcard.hid .pearl{display:none}
-[data-view="simple"] .tcard.hid{grid-template-columns:1fr}
-[data-view="simple"] .tcard:not(.hid) .exbtn{display:inline-flex;align-items:center;align-self:flex-start;min-height:36px;margin:2px 0 -6px;padding:0;border:0;background:none;font:700 13px var(--sans);color:var(--acc);cursor:pointer}
-[data-view="simple"] .climit{margin-top:0}
+/* Each section shows the essentials; its Details button (class "more" on the section) brings out the rest. */
+.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:5px 11px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow);color:var(--acc);font:700 12px/1.2 var(--sans);cursor:pointer;white-space:nowrap;flex:none}
+.dbtn:hover{border-color:var(--acc-line)}
+.dbtn[aria-expanded="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.dbtn svg{width:16px;height:16px}
+.topbar .dbtn{border-radius:9px;min-width:40px;min-height:40px}
+.lab{display:flex;flex-direction:column;align-items:stretch}
+.rpick{max-width:420px}
+:is(.topbar,.panel):not(.more) .x,.tcard:not(.more) :is(.pearl,.dtext),.tcard.hid :is(.pearl,.dbtn),[data-zf="closed"] .headbits{display:none!important}
+.tcard:not(.more),.tcard.hid{grid-template-columns:1fr}
+.tcard .main{position:relative}
+.tcard .dbtn{position:absolute;top:14px;right:14px}
+.tcard:not(.hid) :is(.loc,#title){padding-right:86px}
+.climit{margin-top:0}
+.dtext + .climit{margin-top:8px} .tcard:not(.more) .climit{margin-top:0}
+.panel-head{flex-wrap:nowrap}
+.leadtools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px 0}
 .lab .panel[data-zf="closed"]{align-self:stretch!important}
-.heartbox[data-zf="closed"] .headbits{display:none}
-[data-view="simple"] .rpick{max-width:none}
-@media (min-width:761px){[data-view="simple"] .rpick{max-width:420px}[data-view="simple"] .ivgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
-@media (max-width:640px){.zf-all{display:none}.mast-side{align-self:stretch;flex-wrap:nowrap}.viewseg{margin-right:auto}[data-view="simple"] .wrap{gap:12px}}
-@media (max-width:350px){.viewseg button{padding:7px 8px}.zf-all{padding:5px 8px}}
-@media (prefers-color-scheme:dark){
-:root:not([data-theme="light"]) .betabtn{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.4);color:#fcd34d} :root:not([data-theme="light"]) .disc{color:#fbbf24}
-:root:not([data-theme="light"]) .t-sky{--tb:rgba(14,165,233,.13);--tl:rgba(14,165,233,.35);--tc:#7dd3fc} :root:not([data-theme="light"]) .t-rose{--tb:rgba(244,63,94,.13);--tl:rgba(244,63,94,.35);--tc:#fda4af} :root:not([data-theme="light"]) .t-emerald{--tb:rgba(16,185,129,.13);--tl:rgba(16,185,129,.35);--tc:#6ee7b7}
-:root:not([data-theme="light"]) .t-amber{--tb:rgba(245,158,11,.13);--tl:rgba(245,158,11,.35);--tc:#fcd34d} :root:not([data-theme="light"]) .t-purple{--tb:rgba(168,85,247,.14);--tl:rgba(168,85,247,.38);--tc:#d8b4fe} :root:not([data-theme="light"]) .t-blue{--tb:rgba(59,130,246,.14);--tl:rgba(59,130,246,.38);--tc:#93c5fd}
-}
-:root[data-theme="dark"] .betabtn{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.4);color:#fcd34d} :root[data-theme="dark"] .disc{color:#fbbf24}
-:root[data-theme="dark"] .t-sky{--tb:rgba(14,165,233,.13);--tl:rgba(14,165,233,.35);--tc:#7dd3fc} :root[data-theme="dark"] .t-rose{--tb:rgba(244,63,94,.13);--tl:rgba(244,63,94,.35);--tc:#fda4af} :root[data-theme="dark"] .t-emerald{--tb:rgba(16,185,129,.13);--tl:rgba(16,185,129,.35);--tc:#6ee7b7}
-:root[data-theme="dark"] .t-amber{--tb:rgba(245,158,11,.13);--tl:rgba(245,158,11,.35);--tc:#fcd34d} :root[data-theme="dark"] .t-purple{--tb:rgba(168,85,247,.14);--tl:rgba(168,85,247,.38);--tc:#d8b4fe} :root[data-theme="dark"] .t-blue{--tb:rgba(59,130,246,.14);--tl:rgba(59,130,246,.38);--tc:#93c5fd}
+@media (min-width:761px){.ivgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media (max-width:760px){.tb-slider{order:2}.topbar .dbtn .t-l{display:none}.rpick{max-width:none}}
+@media (max-width:640px){.zf-all,#runState{display:none}.wrap{gap:12px}.views{gap:12px}.leadtools{padding:10px 12px 0}.leadtools .seg{flex:1 1 100%}.leadtools .seg button{min-height:36px}
+  .panel-head{padding:9px 14px}.hvtools{padding:10px 12px 0}}
+.hvtools{padding:10px 16px 0;display:flex}
 </style>
 
-<script>
-(function(){ var v = 'simple'; try { if (localStorage.getItem('ekg-view') === 'detailed') v = 'detailed'; } catch(e){} document.documentElement.setAttribute('data-view', v); })();
-</script>
 <div class="wrap">
 
   <header class="mast">
@@ -1062,10 +1057,6 @@ h1{font-size:28px;line-height:1.2}
       <button type="button" class="disc" id="discBtn">Teaching tool only: read the disclaimer</button>
     </div>
     <div class="mast-side">
-      <div class="seg viewseg" id="viewSeg" role="group" aria-label="How much to show">
-        <button type="button" data-view-set="simple">Simple</button>
-        <button type="button" data-view-set="detailed">Detailed</button>
-      </div>
       <button type="button" class="logbtn" id="logBtn">What&rsquo;s new</button>
       <div class="themeswitch" role="group" aria-label="Colour theme">
         <button type="button" data-theme-set="auto">Auto</button>
@@ -1078,8 +1069,8 @@ h1{font-size:28px;line-height:1.2}
   <nav class="tiles" id="tiles" aria-label="Sections and tools">
     <button type="button" class="tile t-sky" data-go="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="t-s">Leads</span><span class="t-l">12 Leads</span></button>
     <button type="button" class="tile t-rose" data-go="strip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l2.5-8 5 16 2.5-8h5"/></svg><span class="t-s">Strip</span><span class="t-l">Rhythm Strip</span></button>
-    <button type="button" class="tile t-emerald" data-go="heart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="t-s">Heart</span><span class="t-l">Heart &amp; Electrodes</span></button>
     <button type="button" class="tile t-amber" data-go="treat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="t-s">Treat</span><span class="t-l">Interventions</span></button>
+    <button type="button" class="tile t-emerald" data-go="heart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="t-s">Heart</span><span class="t-l">Heart &amp; Electrodes</span></button>
     <button type="button" class="tile t-purple" data-go="quiz" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4M12 17.5v.01"/></svg><span class="t-s">Quiz</span><span class="t-l">Quiz</span></button>
     <button type="button" class="tile t-blue" id="accBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5l2.5 2.5L20 5.5"/><path d="M20 12v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H15"/></svg><span class="t-s">Accuracy</span><span class="t-l">Accuracy</span></button>
   </nav>
@@ -1094,11 +1085,11 @@ h1{font-size:28px;line-height:1.2}
           <svg id="playIcon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" fill="currentColor"/><rect x="9.5" y="2.5" width="3.5" height="11" fill="currentColor"/></svg>
           <span id="playLabel" class="tb-lab">Stop EKG</span>
         </button>
-        <button type="button" class="tbtn" id="step" title="Advance one beat while the paper is stopped" aria-label="Advance one beat">
+        <button type="button" class="tbtn x" id="step" title="Advance one beat while the paper is stopped" aria-label="Advance one beat">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5v11l8-5.5z" fill="currentColor"/><rect x="11.5" y="2.5" width="2" height="11" fill="currentColor"/></svg>
           <span class="tb-lab">Beat</span>
         </button>
-        <button type="button" class="tbtn" id="restart" title="Clear the paper and start again" aria-label="Reset">
+        <button type="button" class="tbtn x" id="restart" title="Clear the paper and start again" aria-label="Reset">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 11-1.7-3.85M13.2 1.8v3.4H9.9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="tb-lab">Reset</span>
         </button>
@@ -1125,19 +1116,14 @@ h1{font-size:28px;line-height:1.2}
         </div>
       </div>
 
-      <div class="seg tb-seg" id="modeSeg" role="group" aria-label="Lead display mode">
-        <button type="button" data-mode="single">1</button>
-        <button type="button" data-mode="twelve" class="on">12</button>
-        <button type="button" data-mode="fifteen">15</button>
-        <button type="button" data-mode="seventeen">17</button>
-      </div>
 
-      <div class="tb-slider">
+      <button type="button" class="dbtn" data-more="bar" aria-expanded="false" aria-label="Speed, rate and step controls" title="Speed, rate and step controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="t-l">Controls</span></button>
+      <div class="tb-slider x">
         <span class="tb-k">Speed</span>
         <input id="speed" type="range" min="0.1" max="1.5" step="0.05" value="0.6" aria-label="Playback speed multiplier">
         <span class="v" id="speedV">0.6×</span>
       </div>
-      <div class="tb-slider">
+      <div class="tb-slider x">
         <span class="tb-k">Rate</span>
         <input id="rate" type="range" min="-40" max="60" step="1" value="0" aria-label="Rate modifier in beats per minute">
         <span class="v" id="rateV">72 bpm</span>
@@ -1147,7 +1133,70 @@ h1{font-size:28px;line-height:1.2}
 
   <div class="lab">
 
-    <aside class="rail">
+    <main class="views">
+
+      <article class="tcard" id="tcard">
+        <div class="main">
+          <p class="loc" id="loc">Sinoatrial node</p>
+          <h2 id="title">Normal sinus rhythm</h2>
+          <p class="desc" id="desc"></p>
+          <div class="tagrow" id="tags"></div>
+          <button type="button" class="dbtn" data-more="card" aria-expanded="false">Details</button>
+          <div class="quizbar" id="quizbar" hidden>
+            <button type="button" class="qbtn" id="reveal">Reveal answer</button>
+            <button type="button" class="qbtn ghost" id="nextCase">Next case</button>
+            <span class="qhide" id="qcount"></span>
+          </div>
+        </div>
+        <div class="pearl">
+          <p class="h">At the bedside</p>
+          <p id="pearl"></p>
+        </div>
+      </article>
+
+      <section class="panel" id="twelvePanel">
+        <div class="panel-head">
+          <h2 id="leadsTitle">Twelve leads</h2>
+          <div class="headbits"><button type="button" class="dbtn" data-more="leads" aria-expanded="false">Details</button></div>
+        </div>
+        <div class="leadtools x"><div class="seg" id="modeSeg" role="group" aria-label="Lead display mode">
+        <button type="button" data-mode="single">1</button>
+        <button type="button" data-mode="twelve" class="on">12</button>
+        <button type="button" data-mode="fifteen">15</button>
+        <button type="button" data-mode="seventeen">17</button>
+      </div><span class="pill" id="leadsPill">Same 2.5 s window in every lead</span></div>
+        <div class="ecgwrap" id="leadsWrap"><canvas id="leads" class="ecg"></canvas></div>
+      </section>
+
+      <section class="panel" id="stripPanel">
+        <div class="panel-head">
+          <h2>Rhythm strip &mdash; lead <button type="button" class="leadbtn" id="leadBtn" aria-haspopup="dialog" aria-expanded="false" title="Choose the lead on the strip"><span id="stripLead">II</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+          <div class="headbits"><span class="pill x" id="runState">Running</span><button type="button" class="dbtn" data-more="strip" aria-expanded="false">Details</button></div>
+        </div>
+        <div class="rpick-pop leadpop" id="leadPop" role="dialog" aria-label="Choose the lead on the strip" hidden>
+          <div class="leadgrid" id="leadGrid" role="group" aria-label="Lead selection"></div>
+        </div>
+        <div class="ecgwrap"><canvas id="strip" class="ecg"></canvas></div>
+        <div class="ecgwrap x" id="ladderWrap" style="padding-top:0"><canvas id="ladder" class="ecg"></canvas></div>
+        <div class="calbar x">
+          <span>25 mm/s &middot; 10 mm/mV &mdash; small box 0.04&nbsp;s by 0.1&nbsp;mV, large box 0.20&nbsp;s by 0.5&nbsp;mV &middot; drag on the strip to set calipers</span>
+          <span class="wkey"><i style="background:var(--w-atr)"></i>P &middot; atria<i style="background:var(--w-avn)"></i>PR &middot; AV node<i style="background:var(--w-hp)"></i>QRS &middot; His&ndash;Purkinje<i style="background:var(--plateau)"></i>ST<i style="background:var(--repol)"></i>T &middot; recovery</span>
+        </div>
+        <!-- what to draw lives with the thing it is drawn on, rather than
+             in a panel of its own on the far side of the page -->
+        <div class="stripfoot x">
+          <div class="togs" id="togs">
+            <button type="button" class="tog" data-tog="ladder">Ladder diagram</button>
+            <button type="button" class="tog" data-tog="waves">Wave labels</button>
+            <button type="button" class="tog" data-tog="wavecol" id="colTog">Trace: by origin</button>
+            <button type="button" class="tog" data-tog="labels">Heart labels</button>
+            <button type="button" class="tog" data-tog="vector">Vector arrow</button>
+            <button type="button" class="tog" data-tog="noise">Artefact</button>
+            <button type="button" class="tog" data-tog="quiz">Quiz mode</button>
+          </div>
+          <p class="keys"><kbd>Space</kbd> stop / start &nbsp; <kbd>R</kbd> reset &nbsp; <kbd>T</kbd> theme &nbsp; <kbd>&uarr;</kbd><kbd>&darr;</kbd> rhythm &nbsp; <kbd>&larr;</kbd><kbd>&rarr;</kbd> lead &nbsp; <kbd>L</kbd> lead view &nbsp; <kbd>Q</kbd> quiz &nbsp; <kbd>Enter</kbd> reveal &nbsp; <kbd>C</kbd> clear calipers &nbsp; <kbd>/</kbd> search rhythms</p>
+        </div>
+      </section>
 
       <section class="panel" id="treatPanel">
         <div class="panel-head"><h2>Interventions</h2></div>
@@ -1174,79 +1223,19 @@ h1{font-size:28px;line-height:1.2}
         </div>
       </section>
 
-    </aside>
-
-    <main class="views">
-
-      <article class="tcard" id="tcard">
-        <div class="main">
-          <p class="loc" id="loc">Sinoatrial node</p>
-          <h2 id="title">Normal sinus rhythm</h2>
-          <p class="desc" id="desc"></p>
-          <div class="tagrow" id="tags"></div>
-          <button type="button" class="exbtn" id="exBtn" aria-expanded="false" aria-controls="tcard">Explain this rhythm</button>
-          <div class="quizbar" id="quizbar" hidden>
-            <button type="button" class="qbtn" id="reveal">Reveal answer</button>
-            <button type="button" class="qbtn ghost" id="nextCase">Next case</button>
-            <span class="qhide" id="qcount"></span>
-          </div>
-        </div>
-        <div class="pearl">
-          <p class="h">At the bedside</p>
-          <p id="pearl"></p>
-        </div>
-      </article>
-
-      <section class="panel" id="twelvePanel" hidden>
-        <div class="panel-head">
-          <h2 id="leadsTitle">Twelve leads</h2>
-          <div class="headbits"><span class="pill" id="leadsPill">Same 2.5 s window in every lead</span></div>
-        </div>
-        <div class="ecgwrap"><canvas id="leads" class="ecg"></canvas></div>
-      </section>
-
-      <section class="panel" id="stripPanel">
-        <div class="panel-head">
-          <h2>Rhythm strip &mdash; lead <button type="button" class="leadbtn" id="leadBtn" aria-haspopup="dialog" aria-expanded="false" title="Choose the lead on the strip"><span id="stripLead">II</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
-          <div class="headbits"><span class="pill" id="runState">Running</span></div>
-        </div>
-        <div class="rpick-pop leadpop" id="leadPop" role="dialog" aria-label="Choose the lead on the strip" hidden>
-          <div class="leadgrid" id="leadGrid" role="group" aria-label="Lead selection"></div>
-        </div>
-        <div class="ecgwrap"><canvas id="strip" class="ecg"></canvas></div>
-        <div class="ecgwrap" id="ladderWrap" style="padding-top:0"><canvas id="ladder" class="ecg"></canvas></div>
-        <div class="calbar">
-          <span>25 mm/s &middot; 10 mm/mV &mdash; small box 0.04&nbsp;s by 0.1&nbsp;mV, large box 0.20&nbsp;s by 0.5&nbsp;mV &middot; drag on the strip to set calipers</span>
-          <span class="wkey"><i style="background:var(--w-atr)"></i>P &middot; atria<i style="background:var(--w-avn)"></i>PR &middot; AV node<i style="background:var(--w-hp)"></i>QRS &middot; His&ndash;Purkinje<i style="background:var(--plateau)"></i>ST<i style="background:var(--repol)"></i>T &middot; recovery</span>
-        </div>
-        <!-- what to draw lives with the thing it is drawn on, rather than
-             in a panel of its own on the far side of the page -->
-        <div class="stripfoot">
-          <div class="togs" id="togs">
-            <button type="button" class="tog" data-tog="ladder">Ladder diagram</button>
-            <button type="button" class="tog" data-tog="waves">Wave labels</button>
-            <button type="button" class="tog" data-tog="wavecol" id="colTog">Trace: by origin</button>
-            <button type="button" class="tog" data-tog="labels">Heart labels</button>
-            <button type="button" class="tog" data-tog="vector">Vector arrow</button>
-            <button type="button" class="tog" data-tog="noise">Artefact</button>
-            <button type="button" class="tog" data-tog="quiz">Quiz mode</button>
-          </div>
-          <p class="keys"><kbd>Space</kbd> stop / start &nbsp; <kbd>R</kbd> reset &nbsp; <kbd>T</kbd> theme &nbsp; <kbd>&uarr;</kbd><kbd>&darr;</kbd> rhythm &nbsp; <kbd>&larr;</kbd><kbd>&rarr;</kbd> lead &nbsp; <kbd>L</kbd> lead view &nbsp; <kbd>Q</kbd> quiz &nbsp; <kbd>Enter</kbd> reveal &nbsp; <kbd>C</kbd> clear calipers &nbsp; <kbd>/</kbd> search rhythms</p>
-        </div>
-      </section>
-
         <section class="panel heartbox">
           <div class="panel-head">
             <h2 id="stageTitle">Conduction in the heart</h2>
             <div class="headbits">
-              <div class="seg hvseg" id="hvSeg" role="group" aria-label="What to show">
+              <button type="button" class="dbtn" data-more="heart" aria-expanded="false">Details</button>
+            </div>
+          </div>
+          <div class="hvtools"><div class="seg hvseg" id="hvSeg" role="group" aria-label="What to show">
                 <button type="button" data-hv="both" class="on">Both</button>
                 <button type="button" data-hv="heart">Heart</button>
                 <button type="button" data-hv="body">Body</button>
                 <button type="button" data-hv="mesh">Mesh</button>
-              </div>
-            </div>
-          </div>
+              </div></div>
           <div class="phasebar"><span class="eyebrow" id="phaseLbl">Resting</span></div>
           <div class="quizveil" id="quizveil" hidden>Heart view hidden.<br>Read the tracing, commit to an answer, then reveal.</div>
           <div class="hb-body" id="hbBody">
@@ -1403,7 +1392,7 @@ h1{font-size:28px;line-height:1.2}
               <g id="gBodyVec"></g>
             </svg>
           </div>
-          <div class="hlegend" id="hLegend">
+          <div class="hlegend x" id="hLegend">
             <span><i style="background:var(--cond-hot)"></i>Conduction system firing</span>
             <span><i style="background:var(--depol)"></i>Depolarising</span>
             <span><i style="background:var(--plateau)"></i>Refractory plateau</span>
@@ -1413,7 +1402,7 @@ h1{font-size:28px;line-height:1.2}
           </div>
           <!-- what the tracing measures out to, read under the heart that
                produced it rather than in a box of its own -->
-          <div class="readout">
+          <div class="readout x">
             <div class="rgrid">
               <div class="rrow"><span class="k">Ventricular rate</span><span class="val" id="mRate">&mdash;</span></div>
               <div class="rrow"><span class="k">Atrial rate</span><span class="val" id="mArate">&mdash;</span></div>
@@ -6415,33 +6404,14 @@ function startCase(){
   QCOUNT++;
   selectRhythm(pick.id);
 }
-function explain(on){   /* Simple view: the write-up of the rhythm on the paper */
-  $('tcard').classList.toggle('open', on);
-  $('exBtn').setAttribute('aria-expanded', String(on));
-  $('exBtn').textContent = on ? 'Hide explanation' : 'Explain this rhythm';
-}
-function foldPanels(closed){
-  ['.heartbox','#treatPanel'].forEach(function(q){
-    var p = document.querySelector(q), h = p.querySelector('.zf-head');
-    if (h && (p.getAttribute('data-zf') === 'closed') !== closed) h.click();
-  });
-}
-function markView(){
-  var v = root.getAttribute('data-view');
-  document.querySelectorAll('[data-view-set]').forEach(function(b){
-    var on = b.getAttribute('data-view-set') === v;
-    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
-  });
-}
-function setView(v){
-  root.setAttribute('data-view', v);
-  try { localStorage.setItem('ekg-view', v); } catch(e){}
-  if (v === 'simple') document.querySelector('[data-mode=twelve]').click();   /* the other lead counts are chosen in Detailed */
-  explain(false); foldPanels(v === 'simple'); markView();
+function setMore(k, on){   /* open or close the details of one section */
+  var b = document.querySelector('[data-more="' + k + '"]');
+  b.closest('.topbar,.tcard,.panel').classList.toggle('more', on);
+  b.setAttribute('aria-expanded', String(on));
   window.dispatchEvent(new Event('resize')); dirty = true;
 }
 function revealCase(){
-  UI.revealed = true; explain(true);
+  UI.revealed = true; setMore('card', true);
   paintCard(); markPicker(); updateMeas(); dirty = true;
 }
 
@@ -6698,8 +6668,8 @@ function openRhythmInfo(id){
 var APPVER = '2.0.33';
 var CHANGELOG = [
  { v:'2.0.33', d:'24 Dec 2026', t:'Same look as the other MED Library apps (no change to the tracing)', li:[
-   '<b>Simple and Detailed views.</b> Simple opens first: the rhythm, its key features, the 12 leads and the strip. Tap &ldquo;Explain this rhythm&rdquo; for the write-up, or Detailed for every control, 15 and 17 leads, speed, rate, the ladder diagram and measurements. Your choice is remembered.',
-   '<b>New layout, like the other apps.</b> Six coloured buttons at the top open the leads, rhythm strip, heart, interventions, quiz and accuracy page. The 12 leads and the rhythm strip now come before the heart drawing. The long notes at the bottom are folded.',
+   '<b>A Details button in each section.</b> The page opens with the rhythm, its key features, the 12 leads and the strip. Tap Details in a section for more: the write-up, 1, 15 or 17 leads, the ladder diagram and calipers help, or the measurements under the heart. The Controls button beside the rhythm holds speed, rate, step and reset. What you open is remembered.',
+   '<b>New layout, like the other apps.</b> Six coloured buttons at the top open the leads, rhythm strip, interventions, heart, quiz and accuracy page. The 12 leads and the rhythm strip now come before the heart drawing. The long notes at the bottom are folded.',
    'Colours, typeface, buttons and dark mode now match the other apps. The rhythms, tracings, heart drawing and measurements are unchanged.',
    'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.',
    '<b>The four fascicular-block cards now say that their axis is wrong.</b> LAFB, LPFB and the two bifascicular patterns do not reach the axis that defines them. The note is hidden in quiz mode, and the Accuracy page lists the values.' ] },
@@ -7072,11 +7042,12 @@ function setMode(m){
   UI.mode = m;
   var btns = $('modeSeg').children;
   for (var i=0;i<btns.length;i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-mode')===m);
-  $('twelvePanel').hidden = (m==='single');
+  $('leadsWrap').hidden = (m==='single');   /* one lead: only the strip below */
   $('leadsTitle').textContent =
-    (m==='seventeen') ? 'Seventeen leads' : (m==='fifteen') ? 'Fifteen leads' : 'Twelve leads';
+    (m==='seventeen') ? 'Seventeen leads' : (m==='fifteen') ? 'Fifteen leads' : (m==='single') ? 'One lead' : 'Twelve leads';
   $('leadsPill').innerHTML =
     (m==='seventeen') ? 'V3R and V4R over the right ventricle · V7 to V9 round the back'
+  : (m==='single')    ? 'On the rhythm strip below'
   : (m==='fifteen')   ? 'V4R over the right ventricle · V8 and V9 behind the left scapula'
   :                     'Same 2.5 s window in every lead';
   dirty = true;
@@ -7199,14 +7170,17 @@ function wireControls(){
     dirty = true;
   });
   $('discBtn').addEventListener('click', openBeta);
-  markView();
-  $('viewSeg').addEventListener('click', function(e){ var b = e.target.closest('[data-view-set]'); if (b && !b.classList.contains('on')) setView(b.getAttribute('data-view-set')); });
-  $('exBtn').addEventListener('click', function(){ explain(!$('tcard').classList.contains('open')); });
+  try { JSON.parse(localStorage.getItem('ekg-more') || '[]').forEach(function(k){ if (document.querySelector('[data-more="' + k + '"]')) setMore(k, true); }); } catch(e){}
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-more]'); if (!b) return;
+    setMore(b.getAttribute('data-more'), b.getAttribute('aria-expanded') !== 'true');
+    try { localStorage.setItem('ekg-more', JSON.stringify([].map.call(document.querySelectorAll('[data-more][aria-expanded="true"]'), function(x){ return x.getAttribute('data-more'); }))); } catch(err){}
+  });
   $('tiles').addEventListener('click', function(e){
     var b = e.target.closest('[data-go]'); if (!b) return;
     var go = b.getAttribute('data-go');
     if (go === 'quiz'){ document.querySelector('[data-tog=quiz]').click(); if (UI.quiz) $('tcard').scrollIntoView(); return; }
-    var p = go === 'treat' ? $('treatPanel') : go === 'heart' ? document.querySelector('.heartbox') : go === 'leads' && !$('twelvePanel').hidden ? $('twelvePanel') : $('stripPanel');
+    var p = go === 'treat' ? $('treatPanel') : go === 'heart' ? document.querySelector('.heartbox') : go === 'leads' ? $('twelvePanel') : $('stripPanel');
     if (p.getAttribute('data-zf') === 'closed') p.querySelector('.zf-head').click();
     p.scrollIntoView();
   });
@@ -7519,7 +7493,7 @@ paint();
   /* everything starts folded except the main block(s) */
   function defOpen(b){
     if(/^(history|consult note|current meds|setting & situation|picbox|dose calculator|new weekly schedule)/i.test(b.dataset.zfn))return true;
-    return !(document.documentElement.getAttribute('data-view')==='simple'&&(b.id==='treatPanel'||b.classList.contains('heartbox')));   /* the Simple view starts with these two folded */
+    return !(b.id==='treatPanel'||b.classList.contains('heartbox'));   /* these two start folded; a change is remembered */
   }
   function prep(){
     document.querySelectorAll(SEL).forEach(function(b){
