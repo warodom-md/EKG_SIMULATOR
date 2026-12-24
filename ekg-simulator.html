@@ -965,18 +965,98 @@ body{font-variant-numeric:tabular-nums}
 .grp-h{font-size:12.5px} .tag{font-size:11px}
 .logbtn{border-color:var(--rule);border-radius:999px;font-weight:700}
 .seg button.on,.leadgrid button.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+/* Header, tiles and controls laid out as in the Bronchodilator, OSA and ICD apps */
+.mast{border-bottom:0;padding-bottom:0;flex-wrap:nowrap}
+.mast-text{gap:3px;align-items:flex-start}
+h1{font-size:28px;line-height:1.2}
+.sub{font-size:14px;color:var(--ink-2)}
+.betabtn{padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#fffbeb;border-color:#fcd34d;color:#b45309}
+.disc{border:0;background:none;padding:3px 0;font:600 13px/1.4 var(--sans);color:#b45309;text-align:left;cursor:pointer}
+.disc:hover{text-decoration:underline}
+.zf-all{min-height:32px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:-8px}
+.tile{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border:1px solid;border-radius:10px;box-shadow:var(--shadow);
+  font:700 13px/1.2 var(--sans);cursor:pointer;background:var(--tb);border-color:var(--tl);color:var(--tc)}
+.tile:hover{filter:brightness(.97)}
+.tile svg{width:16px;height:16px;flex:none}
+.tile .t-s{display:none}
+.tile[aria-pressed="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.t-sky{--tb:#f0f9ff;--tl:#bae6fd;--tc:#0369a1} .t-rose{--tb:#fff1f2;--tl:#fecdd3;--tc:#be123c} .t-emerald{--tb:#ecfdf5;--tl:#a7f3d0;--tc:#047857}
+.t-amber{--tb:#fffbeb;--tl:#fde68a;--tc:#b45309} .t-purple{--tb:#faf5ff;--tl:#e9d5ff;--tc:#7e22ce} .t-blue{--tb:#eff6ff;--tl:#bfdbfe;--tc:#1d4ed8}
+.panel,.tcard{scroll-margin-top:calc(var(--tbh,56px) + 10px)}
+.topbar{box-shadow:var(--shadow)}
+.tb-select,.tbtn,.seg{border-radius:9px}
+.tbtn,.ivbtn{background:var(--surface);box-shadow:var(--shadow)}
+.ivbtn,.rpick-pop,#loop{border-radius:10px}
+.ivgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ivcell .ivbtn{min-height:52px;height:100%;padding-right:34px}
+.pill,.qhide{font-size:12px;letter-spacing:0;text-transform:none}
+.ivcell .iinfo{top:0;right:0;width:36px;height:44px;border:0;border-radius:10px;font-size:0;box-shadow:none}
+.ivcell .iinfo::before{content:"i";display:flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid var(--rule-2);border-radius:50%;font-size:12px}
+.ivcell .iinfo:hover{background:none;color:var(--acc)}
+.about{border:1px solid var(--rule);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.about summary{padding:13px 16px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink-2)}
+.about footer{border-top:1px solid var(--rule);padding:12px 16px 16px}
+@media (max-width:760px){
+  .tb-k{display:inline;font-size:12px}
+  .tb-slider{flex:1 1 40%;min-width:0}
+  .tb-slider .v{font-size:12px}
+  .tb-seg{flex:1 1 100%;order:1}
+  .tb-seg button{flex:1;min-height:36px;font-size:12px}
+  .tb-slider{order:2}
+  .tb-transport .tbtn{min-width:40px;min-height:40px}
+  .rpick{flex:1 1 90px;max-width:none}
+}
+@media (max-width:640px){
+  .wrap{padding-top:10px}
+  .mast{flex-direction:column-reverse;gap:6px}
+  .mast-side{align-self:flex-end}
+  h1{font-size:20px;line-height:1.3}
+  .sub{display:none}
+  .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:-4px}
+  .tile{flex-direction:column;gap:4px;padding:9px 1px 7px;font-size:11px;min-height:52px}
+  .tile svg{width:18px;height:18px}
+  .tile .t-s{display:inline} .tile .t-l{display:none}
+}
+@media (max-width:400px){.ivgrid{grid-template-columns:1fr}}
+@media (max-width:350px){.tile{font-size:10px}}
+@media print{.tiles{display:none}}
+/* Each section shows the essentials; its Details button (class "more" on the section) brings out the rest. */
+.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:5px 11px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow);color:var(--acc);font:700 12px/1.2 var(--sans);cursor:pointer;white-space:nowrap;flex:none}
+.dbtn:hover{border-color:var(--acc-line)}
+.dbtn[aria-expanded="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.dbtn svg{width:16px;height:16px}
+.topbar .dbtn{border-radius:9px;min-width:40px;min-height:40px}
+.lab{display:flex;flex-direction:column;align-items:stretch}
+.rpick{max-width:420px} .rpick-btn{max-width:none}
+:is(.topbar,.panel):not(.more) .x,.tcard:not(.more) :is(.pearl,.dtext),.tcard.hid :is(.pearl,.dbtn),[data-zf="closed"] .headbits{display:none!important}
+.tcard:not(.more),.tcard.hid{grid-template-columns:1fr}
+.tcard .main{position:relative}
+.tcard .dbtn{position:absolute;top:14px;right:14px}
+.tcard:not(.hid) :is(.loc,#title){padding-right:86px}
+.climit{margin-top:0}
+.dtext + .climit{margin-top:8px} .tcard:not(.more) .climit{margin-top:0}
+.panel-head{flex-wrap:nowrap}
+.leadtools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px 0}
+.lab .panel[data-zf="closed"]{align-self:stretch!important}
+@media (min-width:761px){.ivgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media (max-width:760px){.tb-slider{order:2}.topbar .dbtn .t-l{display:none}.rpick{max-width:none}}
+@media (max-width:640px){.zf-all,#runState{display:none}.wrap{gap:12px}.views{gap:12px}.leadtools{padding:10px 12px 0}.leadtools .seg{flex:1 1 100%}.leadtools .seg button{min-height:36px}
+  .panel-head{padding:9px 14px}.hvtools{padding:10px 12px 0}}
+.hvtools{padding:10px 16px 0;display:flex}
 </style>
 
 <div class="wrap">
 
   <header class="mast">
     <div class="mast-text">
-      <p class="eyebrow">Cardiac conduction &middot; bedside teaching engine</p>
-      <h1>EKG &amp; Conduction Simulator <button type="button" class="betabtn" id="betaBtn" aria-label="Beta: work in progress, read the disclaimer">Beta</button></h1>
+      <h1>EKG &amp; Conduction Simulator <button type="button" class="betabtn" id="betaBtn" aria-label="Beta: work in progress, read the disclaimer">BETA</button></h1>
+      <p class="sub">Cardiac conduction &middot; bedside teaching engine</p>
       <p class="by">Made by Warodom Phaenthong, M.D. <span id="verTag"></span></p>
+      <button type="button" class="disc" id="discBtn">Teaching tool only: read the disclaimer</button>
     </div>
     <div class="mast-side">
-      <button type="button" class="logbtn" id="accBtn">Accuracy</button>
       <button type="button" class="logbtn" id="logBtn">What&rsquo;s new</button>
       <div class="themeswitch" role="group" aria-label="Colour theme">
         <button type="button" data-theme-set="auto">Auto</button>
@@ -985,6 +1065,15 @@ body{font-variant-numeric:tabular-nums}
       </div>
     </div>
   </header>
+
+  <nav class="tiles" id="tiles" aria-label="Sections and tools">
+    <button type="button" class="tile t-sky" data-go="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="t-s">Leads</span><span class="t-l">12 Leads</span></button>
+    <button type="button" class="tile t-rose" data-go="strip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l2.5-8 5 16 2.5-8h5"/></svg><span class="t-s">Strip</span><span class="t-l">Rhythm Strip</span></button>
+    <button type="button" class="tile t-amber" data-go="treat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="t-s">Treat</span><span class="t-l">Interventions</span></button>
+    <button type="button" class="tile t-emerald" data-go="heart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="t-s">Heart</span><span class="t-l">Heart &amp; Electrodes</span></button>
+    <button type="button" class="tile t-purple" data-go="quiz" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4M12 17.5v.01"/></svg><span class="t-s">Quiz</span><span class="t-l">Quiz</span></button>
+    <button type="button" class="tile t-blue" id="accBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5l2.5 2.5L20 5.5"/><path d="M20 12v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1.5-1.5H15"/></svg><span class="t-s">Accuracy</span><span class="t-l">Accuracy</span></button>
+  </nav>
 
   <!-- Transport lives in a bar that pins itself to the top of the window
        once you scroll past it, so the controls stay reachable while you
@@ -996,11 +1085,11 @@ body{font-variant-numeric:tabular-nums}
           <svg id="playIcon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" fill="currentColor"/><rect x="9.5" y="2.5" width="3.5" height="11" fill="currentColor"/></svg>
           <span id="playLabel" class="tb-lab">Stop EKG</span>
         </button>
-        <button type="button" class="tbtn" id="step" title="Advance one beat while the paper is stopped" aria-label="Advance one beat">
+        <button type="button" class="tbtn x" id="step" title="Advance one beat while the paper is stopped" aria-label="Advance one beat">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5v11l8-5.5z" fill="currentColor"/><rect x="11.5" y="2.5" width="2" height="11" fill="currentColor"/></svg>
           <span class="tb-lab">Beat</span>
         </button>
-        <button type="button" class="tbtn" id="restart" title="Clear the paper and start again" aria-label="Reset">
+        <button type="button" class="tbtn x" id="restart" title="Clear the paper and start again" aria-label="Reset">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 11-1.7-3.85M13.2 1.8v3.4H9.9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="tb-lab">Reset</span>
         </button>
@@ -1027,19 +1116,14 @@ body{font-variant-numeric:tabular-nums}
         </div>
       </div>
 
-      <div class="seg tb-seg" id="modeSeg" role="group" aria-label="Lead display mode">
-        <button type="button" data-mode="single">1</button>
-        <button type="button" data-mode="twelve" class="on">12</button>
-        <button type="button" data-mode="fifteen">15</button>
-        <button type="button" data-mode="seventeen">17</button>
-      </div>
 
-      <div class="tb-slider">
+      <button type="button" class="dbtn" data-more="bar" aria-expanded="false" aria-label="Speed, rate and step controls" title="Speed, rate and step controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="t-l">Controls</span></button>
+      <div class="tb-slider x">
         <span class="tb-k">Speed</span>
         <input id="speed" type="range" min="0.1" max="1.5" step="0.05" value="0.6" aria-label="Playback speed multiplier">
         <span class="v" id="speedV">0.6×</span>
       </div>
-      <div class="tb-slider">
+      <div class="tb-slider x">
         <span class="tb-k">Rate</span>
         <input id="rate" type="range" min="-40" max="60" step="1" value="0" aria-label="Rate modifier in beats per minute">
         <span class="v" id="rateV">72 bpm</span>
@@ -1049,9 +1133,72 @@ body{font-variant-numeric:tabular-nums}
 
   <div class="lab">
 
-    <aside class="rail">
+    <main class="views">
 
-      <section class="panel">
+      <article class="tcard" id="tcard">
+        <div class="main">
+          <p class="loc" id="loc">Sinoatrial node</p>
+          <h2 id="title">Normal sinus rhythm</h2>
+          <p class="desc" id="desc"></p>
+          <div class="tagrow" id="tags"></div>
+          <button type="button" class="dbtn" data-more="card" aria-expanded="false">Details</button>
+          <div class="quizbar" id="quizbar" hidden>
+            <button type="button" class="qbtn" id="reveal">Reveal answer</button>
+            <button type="button" class="qbtn ghost" id="nextCase">Next case</button>
+            <span class="qhide" id="qcount"></span>
+          </div>
+        </div>
+        <div class="pearl">
+          <p class="h">At the bedside</p>
+          <p id="pearl"></p>
+        </div>
+      </article>
+
+      <section class="panel" id="twelvePanel">
+        <div class="panel-head">
+          <h2 id="leadsTitle">Twelve leads</h2>
+          <div class="headbits"><button type="button" class="dbtn" data-more="leads" aria-expanded="false">Details</button></div>
+        </div>
+        <div class="leadtools x"><div class="seg" id="modeSeg" role="group" aria-label="Lead display mode">
+        <button type="button" data-mode="single">1</button>
+        <button type="button" data-mode="twelve" class="on">12</button>
+        <button type="button" data-mode="fifteen">15</button>
+        <button type="button" data-mode="seventeen">17</button>
+      </div><span class="pill" id="leadsPill">Same 2.5 s window in every lead</span></div>
+        <div class="ecgwrap" id="leadsWrap"><canvas id="leads" class="ecg"></canvas></div>
+      </section>
+
+      <section class="panel" id="stripPanel">
+        <div class="panel-head">
+          <h2>Rhythm strip &mdash; lead <button type="button" class="leadbtn" id="leadBtn" aria-haspopup="dialog" aria-expanded="false" title="Choose the lead on the strip"><span id="stripLead">II</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+          <div class="headbits"><span class="pill x" id="runState">Running</span><button type="button" class="dbtn" data-more="strip" aria-expanded="false">Details</button></div>
+        </div>
+        <div class="rpick-pop leadpop" id="leadPop" role="dialog" aria-label="Choose the lead on the strip" hidden>
+          <div class="leadgrid" id="leadGrid" role="group" aria-label="Lead selection"></div>
+        </div>
+        <div class="ecgwrap"><canvas id="strip" class="ecg"></canvas></div>
+        <div class="ecgwrap x" id="ladderWrap" style="padding-top:0"><canvas id="ladder" class="ecg"></canvas></div>
+        <div class="calbar x">
+          <span>25 mm/s &middot; 10 mm/mV &mdash; small box 0.04&nbsp;s by 0.1&nbsp;mV, large box 0.20&nbsp;s by 0.5&nbsp;mV &middot; drag on the strip to set calipers</span>
+          <span class="wkey"><i style="background:var(--w-atr)"></i>P &middot; atria<i style="background:var(--w-avn)"></i>PR &middot; AV node<i style="background:var(--w-hp)"></i>QRS &middot; His&ndash;Purkinje<i style="background:var(--plateau)"></i>ST<i style="background:var(--repol)"></i>T &middot; recovery</span>
+        </div>
+        <!-- what to draw lives with the thing it is drawn on, rather than
+             in a panel of its own on the far side of the page -->
+        <div class="stripfoot x">
+          <div class="togs" id="togs">
+            <button type="button" class="tog" data-tog="ladder">Ladder diagram</button>
+            <button type="button" class="tog" data-tog="waves">Wave labels</button>
+            <button type="button" class="tog" data-tog="wavecol" id="colTog">Trace: by origin</button>
+            <button type="button" class="tog" data-tog="labels">Heart labels</button>
+            <button type="button" class="tog" data-tog="vector">Vector arrow</button>
+            <button type="button" class="tog" data-tog="noise">Artefact</button>
+            <button type="button" class="tog" data-tog="quiz">Quiz mode</button>
+          </div>
+          <p class="keys"><kbd>Space</kbd> stop / start &nbsp; <kbd>R</kbd> reset &nbsp; <kbd>T</kbd> theme &nbsp; <kbd>&uarr;</kbd><kbd>&darr;</kbd> rhythm &nbsp; <kbd>&larr;</kbd><kbd>&rarr;</kbd> lead &nbsp; <kbd>L</kbd> lead view &nbsp; <kbd>Q</kbd> quiz &nbsp; <kbd>Enter</kbd> reveal &nbsp; <kbd>C</kbd> clear calipers &nbsp; <kbd>/</kbd> search rhythms</p>
+        </div>
+      </section>
+
+      <section class="panel" id="treatPanel">
         <div class="panel-head"><h2>Interventions</h2></div>
         <div class="panel-body">
           <div id="ivGrid">
@@ -1076,40 +1223,19 @@ body{font-variant-numeric:tabular-nums}
         </div>
       </section>
 
-    </aside>
-
-    <main class="views">
-
-      <article class="tcard" id="tcard">
-        <div class="main">
-          <p class="loc" id="loc">Sinoatrial node</p>
-          <h2 id="title">Normal sinus rhythm</h2>
-          <p class="desc" id="desc"></p>
-          <div class="tagrow" id="tags"></div>
-          <div class="quizbar" id="quizbar" hidden>
-            <button type="button" class="qbtn" id="reveal">Reveal answer</button>
-            <button type="button" class="qbtn ghost" id="nextCase">Next case</button>
-            <span class="qhide" id="qcount"></span>
-          </div>
-        </div>
-        <div class="pearl">
-          <p class="h">At the bedside</p>
-          <p id="pearl"></p>
-        </div>
-      </article>
-
         <section class="panel heartbox">
           <div class="panel-head">
             <h2 id="stageTitle">Conduction in the heart</h2>
             <div class="headbits">
-              <div class="seg hvseg" id="hvSeg" role="group" aria-label="What to show">
+              <button type="button" class="dbtn" data-more="heart" aria-expanded="false">Details</button>
+            </div>
+          </div>
+          <div class="hvtools"><div class="seg hvseg" id="hvSeg" role="group" aria-label="What to show">
                 <button type="button" data-hv="both" class="on">Both</button>
                 <button type="button" data-hv="heart">Heart</button>
                 <button type="button" data-hv="body">Body</button>
                 <button type="button" data-hv="mesh">Mesh</button>
-              </div>
-            </div>
-          </div>
+              </div></div>
           <div class="phasebar"><span class="eyebrow" id="phaseLbl">Resting</span></div>
           <div class="quizveil" id="quizveil" hidden>Heart view hidden.<br>Read the tracing, commit to an answer, then reveal.</div>
           <div class="hb-body" id="hbBody">
@@ -1266,7 +1392,7 @@ body{font-variant-numeric:tabular-nums}
               <g id="gBodyVec"></g>
             </svg>
           </div>
-          <div class="hlegend" id="hLegend">
+          <div class="hlegend x" id="hLegend">
             <span><i style="background:var(--cond-hot)"></i>Conduction system firing</span>
             <span><i style="background:var(--depol)"></i>Depolarising</span>
             <span><i style="background:var(--plateau)"></i>Refractory plateau</span>
@@ -1276,7 +1402,7 @@ body{font-variant-numeric:tabular-nums}
           </div>
           <!-- what the tracing measures out to, read under the heart that
                produced it rather than in a box of its own -->
-          <div class="readout">
+          <div class="readout x">
             <div class="rgrid">
               <div class="rrow"><span class="k">Ventricular rate</span><span class="val" id="mRate">&mdash;</span></div>
               <div class="rrow"><span class="k">Atrial rate</span><span class="val" id="mArate">&mdash;</span></div>
@@ -1294,44 +1420,6 @@ body{font-variant-numeric:tabular-nums}
           </div>
         </section>
 
-      <section class="panel" id="twelvePanel" hidden>
-        <div class="panel-head">
-          <h2 id="leadsTitle">Twelve leads</h2>
-          <div class="headbits"><span class="pill" id="leadsPill">Same 2.5 s window in every lead</span></div>
-        </div>
-        <div class="ecgwrap"><canvas id="leads" class="ecg"></canvas></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2>Rhythm strip &mdash; lead <button type="button" class="leadbtn" id="leadBtn" aria-haspopup="dialog" aria-expanded="false" title="Choose the lead on the strip"><span id="stripLead">II</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
-          <div class="headbits"><span class="pill" id="runState">Running</span></div>
-        </div>
-        <div class="rpick-pop leadpop" id="leadPop" role="dialog" aria-label="Choose the lead on the strip" hidden>
-          <div class="leadgrid" id="leadGrid" role="group" aria-label="Lead selection"></div>
-        </div>
-        <div class="ecgwrap"><canvas id="strip" class="ecg"></canvas></div>
-        <div class="ecgwrap" id="ladderWrap" style="padding-top:0"><canvas id="ladder" class="ecg"></canvas></div>
-        <div class="calbar">
-          <span>25 mm/s &middot; 10 mm/mV &mdash; small box 0.04&nbsp;s by 0.1&nbsp;mV, large box 0.20&nbsp;s by 0.5&nbsp;mV &middot; drag on the strip to set calipers</span>
-          <span class="wkey"><i style="background:var(--w-atr)"></i>P &middot; atria<i style="background:var(--w-avn)"></i>PR &middot; AV node<i style="background:var(--w-hp)"></i>QRS &middot; His&ndash;Purkinje<i style="background:var(--plateau)"></i>ST<i style="background:var(--repol)"></i>T &middot; recovery</span>
-        </div>
-        <!-- what to draw lives with the thing it is drawn on, rather than
-             in a panel of its own on the far side of the page -->
-        <div class="stripfoot">
-          <div class="togs" id="togs">
-            <button type="button" class="tog" data-tog="ladder">Ladder diagram</button>
-            <button type="button" class="tog" data-tog="waves">Wave labels</button>
-            <button type="button" class="tog" data-tog="wavecol" id="colTog">Trace: by origin</button>
-            <button type="button" class="tog" data-tog="labels">Heart labels</button>
-            <button type="button" class="tog" data-tog="vector">Vector arrow</button>
-            <button type="button" class="tog" data-tog="noise">Artefact</button>
-            <button type="button" class="tog" data-tog="quiz">Quiz mode</button>
-          </div>
-          <p class="keys"><kbd>Space</kbd> stop / start &nbsp; <kbd>R</kbd> reset &nbsp; <kbd>T</kbd> theme &nbsp; <kbd>&uarr;</kbd><kbd>&darr;</kbd> rhythm &nbsp; <kbd>&larr;</kbd><kbd>&rarr;</kbd> lead &nbsp; <kbd>L</kbd> lead view &nbsp; <kbd>Q</kbd> quiz &nbsp; <kbd>Enter</kbd> reveal &nbsp; <kbd>C</kbd> clear calipers &nbsp; <kbd>/</kbd> search rhythms</p>
-        </div>
-      </section>
-
     </main>
   </div>
 
@@ -1343,11 +1431,14 @@ body{font-variant-numeric:tabular-nums}
     </div>
   </div>
 
+  <details class="about">
+    <summary>How the tracing is made, limits and references</summary>
   <footer>
     <p>Waveforms are generated from a single moving-dipole model. Each region of myocardium contributes a vector of fixed direction and mass at the moment the conduction system reaches it; those vectors are summed into an instantaneous heart vector, and every lead is read off that vector through the electrodes that record it. Each chest electrode is placed on a thoracic ellipse by its own landmark and sees the dipole as a point source in a uniform medium, falling away with the square of the distance; the limb electrodes keep Einthoven&rsquo;s equidistant triangle, because a limb conducts its root out to the wrist. Leads are then formed as the machine forms them, as differences of electrode potentials against a Wilson central terminal, so R wave progression and the hexaxial relations are consequences of that geometry rather than settings. The ventricle has one activation sequence: cut a branch of the conduction system and the region it fed is reached late, by slow spread from a neighbour, which is where the bundle branch and fascicular patterns come from rather than from stored templates. Every wall is held as two layers. The wavefront crosses each one outward, from the endocardium the Purkinje fibres land on; the epicardial action potential is the shorter, so recovery crosses back inward. Two reversals cancel, and the normal T wave points with the QRS &mdash; until an abnormal activation destroys that order, when it turns against it. The AV node is a tissue with a refractory period and a conduction curve, so Wenckebach, 2:1 block and the irregularity of atrial fibrillation are consequences rather than scripts, and re-entrant rhythms are circuits with an excitable gap, so a nodal blocker stops the ones that use the node as a limb and leaves the rest running. Injury is a property of the muscle rather than a shape on the paper. Each layer carries where it rests, how deep its phase one notch is, whether it holds its plateau and how long it lasts, and the J wave, the ST segment and the T wave are one curve: the difference between the two layers of every wall, read against the resting difference, because the TQ segment is the baseline the recorder restores. That subtraction is why a subepicardial injury elevates and a subendocardial one depresses, why the reciprocal change appears on its own in the leads facing away, why a fresh occlusion gives a hyperacute T and an older one a deep inversion, and why a change spread evenly over both layers shifts the T wave without displacing the ST segment at all. An occlusion names a vessel, inflammation names a layer, and a lost epicardial dome gives the coved pattern and its inverted T without either being drawn. Scar is modelled by silencing a wall, which is where the Q waves come from. Nothing here is a stored tracing, which is why changing the sequence changes every lead coherently, the right-sided and posterior ones included.</p>
     <p>The treatments resolve to a single deterministic outcome so that the mechanism is legible. Real life is probabilistic: a first shock converts ventricular fibrillation only most of the time, adenosine sometimes fails at 6&nbsp;mg, and atropine occasionally works where the model says it should not. Take the response here as the teaching point about mechanism, never as an expected success rate.</p>
     <p>This is a teaching caricature. Intervals, amplitudes and morphologies are chosen to be recognisable, not to reproduce any individual patient, and must not be used to measure, calibrate or interpret a real recording. Rhythm descriptions follow standard accounts in Wagner GS, Strauss DG. <i>Marriott&rsquo;s Practical Electrocardiography</i>, 12th ed., and the AHA/ACCF/HRS recommendations for the standardisation and interpretation of the electrocardiogram, Circulation 2007;115:1306&ndash;1324.</p>
   </footer>
+  </details>
 
 </div>
 
@@ -2243,6 +2334,7 @@ var RHYTHMS = [
   origin:'Left anterior fascicle',
   tags:['Axis &minus;45° to &minus;90°','qR in aVL','rS in II, III, aVF'],
   desc:'The thin anterior fascicle fails, so the inferior wall is activated first through the posterior fascicle and the anterosuperior wall last and unopposed. The mean vector swings up and to the left. The ventricle is still entered through the His&ndash;Purkinje system, so the QRS stays under 120&nbsp;ms.',
+  limit:'Known limit of this simulator: the axis on this tracing is about 0&deg; (the panel, which uses the model&rsquo;s timing, shows about &minus;30&deg;), not the &minus;45&deg; to &minus;90&deg; that defines LAFB. Learn the axis from real ECGs, not from this tracing.',
   pearl:'Left axis deviation with a <i>narrow</i> QRS and no other cause is fascicular, not ventricular. Check the inferior leads for a small r before the S &mdash; an inferior infarct gives a Q there instead.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -2250,6 +2342,7 @@ var RHYTHMS = [
   origin:'Left posterior fascicle',
   tags:['Axis &gt;+90°','rS in I and aVL','qR in III'],
   desc:'The mirror image. The broad posterior fascicle is short, thick and dual-supplied, so it fails rarely; when it does, the anterosuperior wall goes first and the inferoposterior wall last, and the axis swings right.',
+  limit:'Known limit of this simulator: the axis on this tracing is about +35&deg; (the panel, which uses the model&rsquo;s timing, shows about +45&deg;), not the +90&deg; or more that defines LPFB. Learn the axis from real ECGs, not from this tracing.',
   pearl:'This is a diagnosis of exclusion. Right ventricular hypertrophy, lateral infarction, pulmonary embolus and a tall thin chest all produce right axis deviation and are all commoner than an isolated posterior fascicular block.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -2257,7 +2350,7 @@ var RHYTHMS = [
   origin:'Right bundle + left anterior fascicle',
   tags:['RBBB pattern','Left axis','One fascicle left'],
   desc:'Two of the three subdivisions below the His bundle are out: the right bundle gives the terminal right-anterior forces and rSR&prime; in V1, while the blocked anterior fascicle swings the axis to the left. Everything now depends on the left posterior fascicle. This is much the commoner of the two combinations, because the anterior fascicle is thin, long and fed by a single artery.',
-  limit:'Known limit of this simulator: the QRS on this tracing is about 100&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. Learn the width from real ECGs, not from this tracing.',
+  limit:'Known limit of this simulator: the QRS on this tracing is about 100&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. The axis on this tracing is about 0&deg; (the panel, which uses the model&rsquo;s timing, shows about &minus;35&deg;), not the &minus;45&deg; to &minus;90&deg; of real LAFB. Learn the width and the axis from real ECGs, not from this tracing.',
   pearl:'Add first-degree AV block to this and people call it trifascicular &mdash; a misleading term, because the prolonged PR is usually nodal and says nothing about the surviving fascicle. Syncope in this patient is what should worry you, not the label.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -2265,7 +2358,7 @@ var RHYTHMS = [
   origin:'Right bundle + left posterior fascicle',
   tags:['RBBB pattern','Right axis','Rare combination'],
   desc:'The same principle with the other fascicle gone: terminal right-anterior forces from the bundle, but now the axis swings to the right because the inferoposterior wall is reached last. Only the left anterior fascicle is still conducting.',
-  limit:'Known limit of this simulator: the QRS on this tracing is about 80&ndash;90&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. Learn the width from real ECGs, not from this tracing.',
+  limit:'Known limit of this simulator: the QRS on this tracing is about 80&ndash;90&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. The axis on this tracing is about +55&deg; (the panel, which uses the model&rsquo;s timing, shows about +60&deg;), not the +90&deg; or more of real LPFB. Learn the width and the axis from real ECGs, not from this tracing.',
   pearl:'Far rarer than its partner, because the posterior fascicle is short, thick and dual-supplied &mdash; so when you do see it, the disease is usually extensive. Exclude the commoner causes of a rightward axis first: right ventricular hypertrophy, lateral infarction, pulmonary embolus and a tall thin chest.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -6282,17 +6375,18 @@ function paintCard(){
   var R = RMAP[UI.rhythm], G = groupOf(R.g);
   var card = $('tcard'), hid = (UI.quiz && !UI.revealed);
   card.style.setProperty('--gcol', hid ? 'var(--ink-3)' : 'var('+G.token+')');
+  card.classList.toggle('hid', hid);
   $('loc').innerHTML = hid ? 'Unknown tracing' : R.origin;
   $('title').innerHTML = hid ? 'What is this rhythm?' : R.label;
   $('desc').innerHTML = hid
     ? 'Work the strip in order: rate, regularity, P waves, the P&ndash;QRS relationship, PR, QRS width, then the ST segments and T waves. Drag on the strip to measure. Commit to an answer before you reveal.'
-    : R.desc + (R.limit ? '<span class="climit">' + R.limit + '</span>' : '');   /* hidden in a quiz: it names the rhythm */
+    : '<span class="dtext">' + R.desc + '</span>' + (R.limit ? '<span class="climit">' + R.limit + '</span>' : '');   /* hidden in a quiz: it names the rhythm */
   $('pearl').innerHTML = hid ? 'Held back until you have committed to an answer.' : R.pearl;
   $('tags').innerHTML = hid ? '' : R.tags.map(function(t){
     return '<span class="tag '+R.tone+'">'+t+'</span>';
   }).join('');
 
-  $('quizbar').hidden = !UI.quiz;
+  $('quizbar').hidden = !UI.quiz; document.querySelector('[data-go=quiz]').setAttribute('aria-pressed', String(!!UI.quiz));
   $('reveal').hidden = !hid;
   $('nextCase').hidden = hid;
   $('qcount').textContent = QCOUNT ? ('Case ' + QCOUNT) : '';
@@ -6310,8 +6404,14 @@ function startCase(){
   QCOUNT++;
   selectRhythm(pick.id);
 }
+function setMore(k, on){   /* open or close the details of one section */
+  var b = document.querySelector('[data-more="' + k + '"]');
+  b.closest('.topbar,.tcard,.panel').classList.toggle('more', on);
+  b.setAttribute('aria-expanded', String(on));
+  window.dispatchEvent(new Event('resize')); dirty = true;
+}
 function revealCase(){
-  UI.revealed = true;
+  UI.revealed = true; setMore('card', true);
   paintCard(); markPicker(); updateMeas(); dirty = true;
 }
 
@@ -6568,8 +6668,11 @@ function openRhythmInfo(id){
 var APPVER = '2.0.33';
 var CHANGELOG = [
  { v:'2.0.33', d:'24 Dec 2026', t:'Same look as the other MED Library apps (no change to the tracing)', li:[
+   '<b>A Details button in each section.</b> The page opens with the rhythm, its key features, the 12 leads and the strip. Tap Details in a section for more: the write-up, 1, 15 or 17 leads, the ladder diagram and calipers help, or the measurements under the heart. The Controls button beside the rhythm holds speed, rate, step and reset. What you open is remembered.',
+   '<b>New layout, like the other apps.</b> Six coloured buttons at the top open the leads, rhythm strip, interventions, heart, quiz and accuracy page. The 12 leads and the rhythm strip now come before the heart drawing. The long notes at the bottom are folded.',
    'Colours, typeface, buttons and dark mode now match the other apps. The rhythms, tracings, heart drawing and measurements are unchanged.',
-   'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.' ] },
+   'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.',
+   '<b>The four fascicular-block cards now say that their axis is wrong.</b> LAFB, LPFB and the two bifascicular patterns do not reach the axis that defines them. The note is hidden in quiz mode, and the Accuracy page lists the values.' ] },
  { v:'2.0.32', d:'11 Dec 2026', t:'RBBB cards state the narrow QRS (no change to the tracing)', li:[
    '<b>The three RBBB cards now carry a known-limit note.</b> The QRS on these tracings is narrower than the 120 ms or more of real complete RBBB: about 85&ndash;90 ms in RBBB, about 100 ms in RBBB + LAFB and about 80&ndash;90 ms in RBBB + LPFB. Learn the width from real ECGs. The note is hidden in quiz mode, because it names the rhythm.',
    '<b>Why it is not fixed yet.</b> Human mapping studies were used to set how late the right ventricle may be activated in RBBB: the right side of the septum at about 45&ndash;70 ms and the last right-ventricular areas at about 110&ndash;135 ms (Fantoni et al. 2005, six patients with heart failure; Durrer et al. 1970, seven normal isolated hearts). Within these times, 45 combinations of slower septal and right-ventricular conduction widened RBBB to only about 105&ndash;110 ms on the tracing. Nothing was adopted. The model&rsquo;s right ventricle is probably too small, and a larger one is being planned.',
@@ -6788,7 +6891,7 @@ function openAccuracy(){
     '<li><b>In-range percentages and scores out of 858 in the points below use the old, withdrawn method.</b></li>' +
     '<li><b>26 rhythms have no real reference yet</b> (AVRT, AIVR, Mobitz II, torsades, Brugada type 2, hyperkalaemia, pericarditis, PE, Wellens, RV, posterior and lateral MI, hypothermia and others). They are drawn from physiology but not yet checked against real recordings.</li>' +
     '<li><b>Brugada type 1</b> is checked on only 19 real recordings, all of which were used to choose its settings, so its 88% is optimistic. The dataset does not separate type 1 from type 2.</li>' +
-    '<li><b>LAFB axis</b> is about &minus;17&deg;, short of the &minus;45&deg; that defines LAFB clinically. This value also depends on the model&rsquo;s activation time.</li>' +
+    '<li><b>The axis is wrong in all four fascicular-block patterns.</b> Measured on the tracing, it is about 0&deg; in LAFB and in RBBB + LAFB (it should be &minus;45&deg; to &minus;90&deg;), about +35&deg; in LPFB and about +55&deg; in RBBB + LPFB (it should be +90&deg; to +180&deg;; Surawicz et al., AHA/ACCF/HRS 2009). The axis in the panel uses the model&rsquo;s activation time, so it differs by up to about 35&deg;. The four cards now say so.</li>' +
     '<li><b>LBBB</b> shows a small notch in V1 and V4; notched LBBB complexes do occur, but this one comes from the model.</li>' +
     '<li><b>Right-ventricular start</b> is about 16&ndash;20&nbsp;ms after the first left-ventricular activation; Durrer&rsquo;s isolated human hearts (1970) report 5&ndash;10&nbsp;ms. Moving it earlier matched Durrer but lowered the Challenge 2021 and Brugada-HUCA score from 844 to 818 of 858 (V3 amplitudes and II and aVF R&prime;), so the surface-ECG fit was kept. Only the abstract of Durrer was available, and isolated hearts conduct faster than hearts in the body.</li>' +
     '<li><b>CT heart</b> is one patient&rsquo;s anatomy, and the simulator&rsquo;s own mesh is smaller and simpler, so only part of it can be coloured (left ventricle 83%, left atrium 63%, right atrium and ventricle 46%, aorta none). It is a picture only and does not feed the tracing.</li>' +
@@ -6939,11 +7042,12 @@ function setMode(m){
   UI.mode = m;
   var btns = $('modeSeg').children;
   for (var i=0;i<btns.length;i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-mode')===m);
-  $('twelvePanel').hidden = (m==='single');
+  $('leadsWrap').hidden = (m==='single');   /* one lead: only the strip below */
   $('leadsTitle').textContent =
-    (m==='seventeen') ? 'Seventeen leads' : (m==='fifteen') ? 'Fifteen leads' : 'Twelve leads';
+    (m==='seventeen') ? 'Seventeen leads' : (m==='fifteen') ? 'Fifteen leads' : (m==='single') ? 'One lead' : 'Twelve leads';
   $('leadsPill').innerHTML =
     (m==='seventeen') ? 'V3R and V4R over the right ventricle · V7 to V9 round the back'
+  : (m==='single')    ? 'On the rhythm strip below'
   : (m==='fifteen')   ? 'V4R over the right ventricle · V8 and V9 behind the left scapula'
   :                     'Same 2.5 s window in every lead';
   dirty = true;
@@ -7064,6 +7168,21 @@ function wireControls(){
       else { UI.revealed = true; paintCard(); markPicker(); updateMeas(); }
     }
     dirty = true;
+  });
+  $('discBtn').addEventListener('click', openBeta);
+  try { JSON.parse(localStorage.getItem('ekg-more') || '[]').forEach(function(k){ if (document.querySelector('[data-more="' + k + '"]')) setMore(k, true); }); } catch(e){}
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-more]'); if (!b) return;
+    setMore(b.getAttribute('data-more'), b.getAttribute('aria-expanded') !== 'true');
+    try { localStorage.setItem('ekg-more', JSON.stringify([].map.call(document.querySelectorAll('[data-more][aria-expanded="true"]'), function(x){ return x.getAttribute('data-more'); }))); } catch(err){}
+  });
+  $('tiles').addEventListener('click', function(e){
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var go = b.getAttribute('data-go');
+    if (go === 'quiz'){ document.querySelector('[data-tog=quiz]').click(); if (UI.quiz) $('tcard').scrollIntoView(); return; }
+    var p = go === 'treat' ? $('treatPanel') : go === 'heart' ? document.querySelector('.heartbox') : go === 'leads' ? $('twelvePanel') : $('stripPanel');
+    if (p.getAttribute('data-zf') === 'closed') p.querySelector('.zf-head').click();
+    p.scrollIntoView();
   });
   $('reveal').addEventListener('click', revealCase);
   $('nextCase').addEventListener('click', startCase);
@@ -7374,7 +7493,7 @@ paint();
   /* everything starts folded except the main block(s) */
   function defOpen(b){
     if(/^(history|consult note|current meds|setting & situation|picbox|dose calculator|new weekly schedule)/i.test(b.dataset.zfn))return true;
-    return true;                                   /* every block opens by default; a closed one is remembered */
+    return !(b.id==='treatPanel'||b.classList.contains('heartbox'));   /* these two start folded; a change is remembered */
   }
   function prep(){
     document.querySelectorAll(SEL).forEach(function(b){
