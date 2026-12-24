@@ -1021,6 +1021,24 @@ h1{font-size:28px;line-height:1.2}
 @media (max-width:400px){.ivgrid{grid-template-columns:1fr}}
 @media (max-width:350px){.tile{font-size:10px}}
 @media print{.tiles{display:none}}
+/* Simple view: the rhythm, its tracing and little else. Detailed shows every control and note. */
+.viewseg{border-radius:10px;box-shadow:var(--shadow);background:var(--surface);flex:none}
+.viewseg button{min-height:34px;padding:7px 12px;font-weight:700}
+.exbtn{display:none}
+[data-view="simple"] .lab{display:flex;flex-direction:column;align-items:stretch}
+[data-view="simple"] .rail{order:2;position:static;max-height:none;overflow:visible;padding:0}
+[data-view="simple"] :is(.zf-all,#step,#restart,#modeSeg,.tb-slider,.sub,#ladderWrap,.calbar,.stripfoot,.headbits>.pill){display:none!important}
+[data-view="simple"] .tcard:not(.open):not(.hid){grid-template-columns:1fr}
+[data-view="simple"] .tcard:not(.open) :is(.pearl,.dtext),[data-view="simple"] .tcard.hid .pearl{display:none}
+[data-view="simple"] .tcard.hid{grid-template-columns:1fr}
+[data-view="simple"] .tcard:not(.hid) .exbtn{display:inline-flex;align-items:center;align-self:flex-start;min-height:36px;margin:2px 0 -6px;padding:0;border:0;background:none;font:700 13px var(--sans);color:var(--acc);cursor:pointer}
+[data-view="simple"] .climit{margin-top:0}
+.lab .panel[data-zf="closed"]{align-self:stretch!important}
+.heartbox[data-zf="closed"] .headbits{display:none}
+[data-view="simple"] .rpick{max-width:none}
+@media (min-width:761px){[data-view="simple"] .rpick{max-width:420px}[data-view="simple"] .ivgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media (max-width:640px){.zf-all{display:none}.mast-side{align-self:stretch;flex-wrap:nowrap}.viewseg{margin-right:auto}[data-view="simple"] .wrap{gap:12px}}
+@media (max-width:350px){.viewseg button{padding:7px 8px}.zf-all{padding:5px 8px}}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]) .betabtn{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.4);color:#fcd34d} :root:not([data-theme="light"]) .disc{color:#fbbf24}
 :root:not([data-theme="light"]) .t-sky{--tb:rgba(14,165,233,.13);--tl:rgba(14,165,233,.35);--tc:#7dd3fc} :root:not([data-theme="light"]) .t-rose{--tb:rgba(244,63,94,.13);--tl:rgba(244,63,94,.35);--tc:#fda4af} :root:not([data-theme="light"]) .t-emerald{--tb:rgba(16,185,129,.13);--tl:rgba(16,185,129,.35);--tc:#6ee7b7}
@@ -1031,6 +1049,9 @@ h1{font-size:28px;line-height:1.2}
 :root[data-theme="dark"] .t-amber{--tb:rgba(245,158,11,.13);--tl:rgba(245,158,11,.35);--tc:#fcd34d} :root[data-theme="dark"] .t-purple{--tb:rgba(168,85,247,.14);--tl:rgba(168,85,247,.38);--tc:#d8b4fe} :root[data-theme="dark"] .t-blue{--tb:rgba(59,130,246,.14);--tl:rgba(59,130,246,.38);--tc:#93c5fd}
 </style>
 
+<script>
+(function(){ var v = 'simple'; try { if (localStorage.getItem('ekg-view') === 'detailed') v = 'detailed'; } catch(e){} document.documentElement.setAttribute('data-view', v); })();
+</script>
 <div class="wrap">
 
   <header class="mast">
@@ -1041,6 +1062,10 @@ h1{font-size:28px;line-height:1.2}
       <button type="button" class="disc" id="discBtn">Teaching tool only: read the disclaimer</button>
     </div>
     <div class="mast-side">
+      <div class="seg viewseg" id="viewSeg" role="group" aria-label="How much to show">
+        <button type="button" data-view-set="simple">Simple</button>
+        <button type="button" data-view-set="detailed">Detailed</button>
+      </div>
       <button type="button" class="logbtn" id="logBtn">What&rsquo;s new</button>
       <div class="themeswitch" role="group" aria-label="Colour theme">
         <button type="button" data-theme-set="auto">Auto</button>
@@ -1159,6 +1184,7 @@ h1{font-size:28px;line-height:1.2}
           <h2 id="title">Normal sinus rhythm</h2>
           <p class="desc" id="desc"></p>
           <div class="tagrow" id="tags"></div>
+          <button type="button" class="exbtn" id="exBtn" aria-expanded="false" aria-controls="tcard">Explain this rhythm</button>
           <div class="quizbar" id="quizbar" hidden>
             <button type="button" class="qbtn" id="reveal">Reveal answer</button>
             <button type="button" class="qbtn ghost" id="nextCase">Next case</button>
@@ -6360,11 +6386,12 @@ function paintCard(){
   var R = RMAP[UI.rhythm], G = groupOf(R.g);
   var card = $('tcard'), hid = (UI.quiz && !UI.revealed);
   card.style.setProperty('--gcol', hid ? 'var(--ink-3)' : 'var('+G.token+')');
+  card.classList.toggle('hid', hid);
   $('loc').innerHTML = hid ? 'Unknown tracing' : R.origin;
   $('title').innerHTML = hid ? 'What is this rhythm?' : R.label;
   $('desc').innerHTML = hid
     ? 'Work the strip in order: rate, regularity, P waves, the P&ndash;QRS relationship, PR, QRS width, then the ST segments and T waves. Drag on the strip to measure. Commit to an answer before you reveal.'
-    : R.desc + (R.limit ? '<span class="climit">' + R.limit + '</span>' : '');   /* hidden in a quiz: it names the rhythm */
+    : '<span class="dtext">' + R.desc + '</span>' + (R.limit ? '<span class="climit">' + R.limit + '</span>' : '');   /* hidden in a quiz: it names the rhythm */
   $('pearl').innerHTML = hid ? 'Held back until you have committed to an answer.' : R.pearl;
   $('tags').innerHTML = hid ? '' : R.tags.map(function(t){
     return '<span class="tag '+R.tone+'">'+t+'</span>';
@@ -6388,8 +6415,33 @@ function startCase(){
   QCOUNT++;
   selectRhythm(pick.id);
 }
+function explain(on){   /* Simple view: the write-up of the rhythm on the paper */
+  $('tcard').classList.toggle('open', on);
+  $('exBtn').setAttribute('aria-expanded', String(on));
+  $('exBtn').textContent = on ? 'Hide explanation' : 'Explain this rhythm';
+}
+function foldPanels(closed){
+  ['.heartbox','#treatPanel'].forEach(function(q){
+    var p = document.querySelector(q), h = p.querySelector('.zf-head');
+    if (h && (p.getAttribute('data-zf') === 'closed') !== closed) h.click();
+  });
+}
+function markView(){
+  var v = root.getAttribute('data-view');
+  document.querySelectorAll('[data-view-set]').forEach(function(b){
+    var on = b.getAttribute('data-view-set') === v;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+  });
+}
+function setView(v){
+  root.setAttribute('data-view', v);
+  try { localStorage.setItem('ekg-view', v); } catch(e){}
+  if (v === 'simple') document.querySelector('[data-mode=twelve]').click();   /* the other lead counts are chosen in Detailed */
+  explain(false); foldPanels(v === 'simple'); markView();
+  window.dispatchEvent(new Event('resize')); dirty = true;
+}
 function revealCase(){
-  UI.revealed = true;
+  UI.revealed = true; explain(true);
   paintCard(); markPicker(); updateMeas(); dirty = true;
 }
 
@@ -6646,6 +6698,7 @@ function openRhythmInfo(id){
 var APPVER = '2.0.33';
 var CHANGELOG = [
  { v:'2.0.33', d:'24 Dec 2026', t:'Same look as the other MED Library apps (no change to the tracing)', li:[
+   '<b>Simple and Detailed views.</b> Simple opens first: the rhythm, its key features, the 12 leads and the strip. Tap &ldquo;Explain this rhythm&rdquo; for the write-up, or Detailed for every control, 15 and 17 leads, speed, rate, the ladder diagram and measurements. Your choice is remembered.',
    '<b>New layout, like the other apps.</b> Six coloured buttons at the top open the leads, rhythm strip, heart, interventions, quiz and accuracy page. The 12 leads and the rhythm strip now come before the heart drawing. The long notes at the bottom are folded.',
    'Colours, typeface, buttons and dark mode now match the other apps. The rhythms, tracings, heart drawing and measurements are unchanged.',
    'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.',
@@ -7146,6 +7199,9 @@ function wireControls(){
     dirty = true;
   });
   $('discBtn').addEventListener('click', openBeta);
+  markView();
+  $('viewSeg').addEventListener('click', function(e){ var b = e.target.closest('[data-view-set]'); if (b && !b.classList.contains('on')) setView(b.getAttribute('data-view-set')); });
+  $('exBtn').addEventListener('click', function(){ explain(!$('tcard').classList.contains('open')); });
   $('tiles').addEventListener('click', function(e){
     var b = e.target.closest('[data-go]'); if (!b) return;
     var go = b.getAttribute('data-go');
@@ -7463,7 +7519,7 @@ paint();
   /* everything starts folded except the main block(s) */
   function defOpen(b){
     if(/^(history|consult note|current meds|setting & situation|picbox|dose calculator|new weekly schedule)/i.test(b.dataset.zfn))return true;
-    return true;                                   /* every block opens by default; a closed one is remembered */
+    return !(document.documentElement.getAttribute('data-view')==='simple'&&(b.id==='treatPanel'||b.classList.contains('heartbox')));   /* the Simple view starts with these two folded */
   }
   function prep(){
     document.querySelectorAll(SEL).forEach(function(b){
