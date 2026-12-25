@@ -1511,7 +1511,7 @@ var CHEST = {
 /* the limb vertices, as unit directions in the frontal plane */
 var LIMB = { RA:[-0.86603,-0.5,0], LA:[0.86603,-0.5,0], LL:[0,1,0] };
 var LIMBK = 0.57735;    /* leaves lead I at unit gain, as the hexaxial reference */
-var CHESTK = 161.3;     /* cm^2 - sets the chest leads against the limb leads */
+var CHESTK = 154.4497;     /* cm^2 - sets the chest leads against the limb leads */
 
 function vsub(a,b){ return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
 /* the transfer vector of one electrode: dot it with the heart vector and
@@ -1559,7 +1559,8 @@ var LEADS = (function(){
   return out;
 }());
 var LEADIX = {}; LEADS.forEach(function(l,i){ LEADIX[l.n] = i; });
-var GAIN = 0.40;                 /* dipole units -> millivolts */
+var GAIN = 0.3040242;            /* dipole units -> millivolts */
+var GAINREG = 0.40/GAIN;         /* the region-model rhythms with a voltage criterion (mod.regGain) keep the 0.40 they were set at */
 var TWELVE  = ['I','aVR','V1','V4','II','aVL','V2','V5','III','aVF','V3','V6'];
 var TWELVE2 = ['I','V1','II','V2','III','V3','aVR','V4','aVL','V5','aVF','V6'];
 var EXTRA3  = ['V4R','V8','V9'];                       /* standard fifteen */
@@ -2319,7 +2320,6 @@ var RHYTHMS = [
   origin:'Right bundle branch',
   tags:['rSR&prime; in V1','Wide S in I and V6','QRS &ge;120 ms'],
   desc:'The right bundle does not conduct, so the right ventricle waits and is finally depolarised by muscle-to-muscle spread coming across from the left. Septal and left ventricular activation are entirely normal, which is why only the terminal part of the QRS is abnormal.',
-  limit:'Known limit of this simulator: the QRS on this tracing is about 85&ndash;90&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. Learn the width from real ECGs, not from this tracing.',
   pearl:'The first 60&nbsp;ms of the QRS is normal in RBBB &mdash; that is why you can still read the initial forces, and why RBBB does not by itself obscure infarction the way LBBB does.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -2334,7 +2334,7 @@ var RHYTHMS = [
   origin:'Left anterior fascicle',
   tags:['Axis &minus;45° to &minus;90°','qR in aVL','rS in II, III, aVF'],
   desc:'The thin anterior fascicle fails, so the inferior wall is activated first through the posterior fascicle and the anterosuperior wall last and unopposed. The mean vector swings up and to the left. The ventricle is still entered through the His&ndash;Purkinje system, so the QRS stays under 120&nbsp;ms.',
-  limit:'Known limit of this simulator: the axis on this tracing is about 0&deg; (the panel, which uses the model&rsquo;s timing, shows about &minus;30&deg;), not the &minus;45&deg; to &minus;90&deg; that defines LAFB. Learn the axis from real ECGs, not from this tracing.',
+  limit:'Known limit of this simulator: the axis on this tracing is about +15&deg;, not the &minus;45&deg; to &minus;90&deg; that defines LAFB. Learn the axis from real ECGs, not from this tracing.',
   pearl:'Left axis deviation with a <i>narrow</i> QRS and no other cause is fascicular, not ventricular. Check the inferior leads for a small r before the S &mdash; an inferior infarct gives a Q there instead.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -2342,7 +2342,7 @@ var RHYTHMS = [
   origin:'Left posterior fascicle',
   tags:['Axis &gt;+90°','rS in I and aVL','qR in III'],
   desc:'The mirror image. The broad posterior fascicle is short, thick and dual-supplied, so it fails rarely; when it does, the anterosuperior wall goes first and the inferoposterior wall last, and the axis swings right.',
-  limit:'Known limit of this simulator: the axis on this tracing is about +35&deg; (the panel, which uses the model&rsquo;s timing, shows about +45&deg;), not the +90&deg; or more that defines LPFB. Learn the axis from real ECGs, not from this tracing.',
+  limit:'Known limit of this simulator: the axis on this tracing is about +20&deg;, not the +90&deg; or more that defines LPFB. Learn the axis from real ECGs, not from this tracing.',
   pearl:'This is a diagnosis of exclusion. Right ventricular hypertrophy, lateral infarction, pulmonary embolus and a tall thin chest all produce right axis deviation and are all commoner than an isolated posterior fascicular block.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -2350,7 +2350,7 @@ var RHYTHMS = [
   origin:'Right bundle + left anterior fascicle',
   tags:['RBBB pattern','Left axis','One fascicle left'],
   desc:'Two of the three subdivisions below the His bundle are out: the right bundle gives the terminal right-anterior forces and rSR&prime; in V1, while the blocked anterior fascicle swings the axis to the left. Everything now depends on the left posterior fascicle. This is much the commoner of the two combinations, because the anterior fascicle is thin, long and fed by a single artery.',
-  limit:'Known limit of this simulator: the QRS on this tracing is about 100&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. The axis on this tracing is about 0&deg; (the panel, which uses the model&rsquo;s timing, shows about &minus;35&deg;), not the &minus;45&deg; to &minus;90&deg; of real LAFB. Learn the width and the axis from real ECGs, not from this tracing.',
+  limit:'Known limit of this simulator: the axis on this tracing is about +40&deg;, not the &minus;45&deg; to &minus;90&deg; of real LAFB. Learn the axis from real ECGs, not from this tracing.',
   pearl:'Add first-degree AV block to this and people call it trifascicular &mdash; a misleading term, because the prolonged PR is usually nodal and says nothing about the surviving fascicle. Syncope in this patient is what should worry you, not the label.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -2358,7 +2358,7 @@ var RHYTHMS = [
   origin:'Right bundle + left posterior fascicle',
   tags:['RBBB pattern','Right axis','Rare combination'],
   desc:'The same principle with the other fascicle gone: terminal right-anterior forces from the bundle, but now the axis swings to the right because the inferoposterior wall is reached last. Only the left anterior fascicle is still conducting.',
-  limit:'Known limit of this simulator: the QRS on this tracing is about 80&ndash;90&nbsp;ms wide, narrower than the 120&nbsp;ms or more of real complete RBBB. The model&rsquo;s right ventricle is probably too small to make a large enough late wave. The axis on this tracing is about +55&deg; (the panel, which uses the model&rsquo;s timing, shows about +60&deg;), not the +90&deg; or more of real LPFB. Learn the width and the axis from real ECGs, not from this tracing.',
+  limit:'Known limit of this simulator: the axis on this tracing is about +60&deg;, not the +90&deg; or more of real LPFB. Learn the axis from real ECGs, not from this tracing.',
   pearl:'Far rarer than its partner, because the posterior fascicle is short, thick and dual-supplied &mdash; so when you do see it, the disease is usually extensive. Exclude the commoner causes of a rightward axis first: right ventricular hypertrophy, lateral infarction, pulmonary embolus and a tall thin chest.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' } },
 
@@ -2433,7 +2433,8 @@ var RHYTHMS = [
   desc:'Transmural injury of the anterior wall and septum creates a current flowing toward the anterior chest during the ST segment. The precordial electrodes sit directly over it, so V1 to V4 lift; the limb leads, nearly perpendicular to that vector, barely move.',
   pearl:'The T waves get tall, broad and symmetrical before the ST segment ever lifts. A hyperacute T in V2&ndash;V4 in the right story is an occlusion you can still catch early.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' },
-  mod:{ segdz:{ apd:0.05, rp:1.06 }, inj:{ terr:'lad', rp:0.78, apd:{ epi:0.87, endo:0.98 } } },
+  mod:{ segdz:{ apd:0.05, rp:1.06 }, inj:{ terr:'lad', rp:1.3, apd:{ epi:0.87, endo:0.98 } },
+        injZones:{ lvant:{ rp:{ epi:1.0 } }, lvlat:{ rp:{ epi:0.25 } } } },   /* reset 25 Dec 2026 for the refitted heart, so the leads this card names still show it */
   infarct:['sept','lvapex'], terr:'LAD territory' },
 
 { id:'stemiInf', g:'isch', label:'Inferior STEMI (RCA)', rate:54, rateTxt:'Often slow', tone:'danger',
@@ -2442,7 +2443,7 @@ var RHYTHMS = [
   desc:'The injury vector points down at the diaphragmatic surface. II, III and aVF look straight at it and rise; I and aVL look at it from the opposite side and fall. Nothing draws that reciprocal depression &mdash; it is the same vector seen from behind.',
   pearl:'ST elevation in III greater than in II points to the right coronary and should send you for right-sided leads. If V4R lifts, the right ventricle is involved, and that patient is preload-dependent &mdash; fluids, and no nitrates.',
   feat:{ P:'Upright, uniform', PR:'180 ms', reg:'Regular' },
-  mod:{ segdz:{ apd:1.0, rp:1.19 }, inj:{ terr:'rca', rp:2.45, apd:{ epi:0.74, endo:0.98 } } },
+  mod:{ segdz:{ apd:1.0, rp:1.19 }, inj:{ terr:'rca', rp:2.9, apd:{ epi:0.74, endo:0.98 } } },
   infarct:['lvmid','lvbase'], terr:'RCA territory' },
 
 { id:'stemiRV', g:'isch', label:'Inferior STEMI with RV infarction', rate:48, rateTxt:'Often slow', tone:'danger',
@@ -2451,7 +2452,7 @@ var RHYTHMS = [
   desc:'The occlusion is proximal enough to take the right ventricular marginal branches with it. The injury vector now points rightward as well as inferiorly, so V1 lifts instead of falling, and a right-sided electrode over the right ventricle records frank elevation. The standard twelve leads only hint at it.',
   pearl:'Get V4R on before you give anything. An infarcted right ventricle cannot fill itself: nitrates, morphine and diuretics drop the preload and the blood pressure with it. Fluids first.',
   feat:{ P:'Upright, uniform', PR:'200 ms', reg:'Regular' },
-  mod:{ segOff:1, inj:{ terr:'rcarv', rp:1.95, apd:{ epi:0.76, endo:0.98 } } },
+  mod:{ segOff:1, regGain:1, inj:{ terr:'rcarv', rp:1.95, apd:{ epi:0.76, endo:0.98 } } },
   infarct:['rvfw','lvmid'], terr:'Proximal RCA territory' },
 
 { id:'stemiLat', g:'isch', label:'Lateral STEMI (circumflex)', rate:84, rateTxt:'Variable', tone:'danger',
@@ -2460,7 +2461,7 @@ var RHYTHMS = [
   desc:'Injury of the lateral wall throws the ST vector to the left. Lead I, aVL and the lateral precordial leads elevate, while III and aVF show the reciprocal depression.',
   pearl:'Circumflex occlusions are the ones that get missed, because the standard twelve leads look at the lateral and posterior walls badly. Unexplained ST depression in V1&ndash;V3 with a clinical story deserves posterior leads.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' },
-  mod:{ segdz:{ apd:1, rp:2 }, inj:{ terr:'lcx', rp:1.35, apd:{ epi:0.82, endo:0.98 } } },
+  mod:{ segdz:{ apd:1, rp:2 }, inj:{ terr:'lcx', rp:1.8, apd:{ epi:0.82, endo:0.98 } } },
   infarct:['lvmid'], terr:'Circumflex territory' },
 
 { id:'stemiPost', g:'isch', label:'Posterior STEMI', rate:80, rateTxt:'Variable', tone:'danger',
@@ -2469,7 +2470,7 @@ var RHYTHMS = [
   desc:'The injured wall faces backwards, away from every standard chest electrode. The anterior leads therefore record the <i>reciprocal</i> of the injury &mdash; ST depression instead of elevation &mdash; and the loss of posterior forces leaves the R wave in V1 unopposed and tall.',
   pearl:'Horizontal ST depression in V1&ndash;V3 with an upright T and a tall R is a posterior infarct until posterior leads say otherwise. Turn the patient and put V7&ndash;V9 on; a millimetre there is enough.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' },
-  mod:{ segdz:{ apd:1, rp:3 }, inj:{ terr:'post', rp:1.75, apd:{ epi:0.78, endo:0.98 } }, zone:{ lvpost:0.05 } },
+  mod:{ segdz:{ apd:1, rp:3 }, inj:{ terr:'post', rp:2.8, apd:{ epi:0.78, endo:0.98 } }, zone:{ lvpost:0.05 } },
   infarct:['lvbase'], terr:'Posterolateral territory' },
 
 { id:'nstemi', g:'isch', label:'NSTEMI / subendocardial ischaemia', rate:96, rateTxt:'Variable', tone:'danger',
@@ -2487,7 +2488,10 @@ var RHYTHMS = [
   desc:'Recorded after the chest pain has settled, in a patient with a critically narrowed but currently open anterior artery. The ST segment is at baseline and the R waves are preserved &mdash; the whole abnormality is deep, symmetrical T inversion across the anterior precordial leads.',
   pearl:'The ECG looks better than the patient is. This is a pre-infarction pattern: no stress testing, no provocation, straight to angiography before the artery closes.',
   feat:{ P:'Upright, uniform', PR:'160 ms', reg:'Regular' },
-  mod:{ inj:{ terr:'lad', apd:{ epi:1.80, endo:1.04 } }, tWidth:1.05 },
+  mod:{ tWidth:1.05, tAmp:0.90,   /* reset 25 Dec 2026 for the refitted heart, so the leads this card names still show it */
+        injZones:{ lvant:{ apd:{ epi:2.00, endo:0.78 } }, lvlat:{ apd:{ epi:1.39 } },
+                   lvinf:{ apd:{ epi:0.77, endo:0.71 } }, sept:{ apd:{ endo:0.74 } },
+                   rv:{ apd:{ epi:0.86, endo:0.77 } } } },
   infarct:['lvapex'], terr:'Proximal LAD at risk' },
 
 { id:'oldMI', g:'isch', label:'Evolved anterior infarct', rate:74, rateTxt:'60&ndash;100', tone:'warn',
@@ -2520,7 +2524,8 @@ var RHYTHMS = [
   desc:'Inflammation is not confined to one artery, so the injury current points diffusely at the apex and almost every lead elevates. The atria are inflamed too, and their injury current depresses the PR segment &mdash; the one finding that belongs to pericarditis and not to infarction.',
   pearl:'ST elevation in a pattern that respects no coronary territory, with PR depression in II and PR <i>elevation</i> in aVR, and no reciprocal depression except in aVR and V1. Infarction is regional; pericarditis is not.',
   feat:{ P:'Upright, uniform', PR:'PR segment depressed', reg:'Regular' },
-  mod:{ segdz:{ apd:1, rp:1.5 }, memb:{ rp:{ epi:1.05, endo:0 } }, prDep:0.22, tAmp:1.05 } },
+  mod:{ segdz:{ apd:1, rp:1.5 }, memb:{ rp:{ epi:1.20, endo:0 } }, prDep:0.22, tAmp:1.05,
+        injZones:{ lvant:{ rp:{ epi:0.70 } }, lvinf:{ rp:{ epi:0.70 } }, rv:{ rp:{ epi:0.15 } } } } },   /* reset 25 Dec 2026 for the refitted heart, so the leads this card names still show it */
 
 { id:'lvh', g:'mimic', label:'LVH with strain', rate:70, rateTxt:'60&ndash;100', tone:'warn',
   origin:'Hypertrophied left ventricle',
@@ -2528,7 +2533,7 @@ var RHYTHMS = [
   desc:'More muscle means a larger dipole, so the voltages rise. Repolarisation of a thickened wall runs abnormally, giving ST depression and T inversion that point away from the dominant QRS &mdash; down-sloping in the leads with the tallest R waves.',
   pearl:'Strain is asymmetric: a gentle down-sloping descent and a sharper return. Ischaemic T inversion is symmetric. And the ST-T changes of strain sit in the leads with the <i>biggest</i> R waves, which is the quickest way to tell them apart.',
   feat:{ P:'Upright, may be broad', PR:'160 ms', reg:'Regular' },
-  mod:{ segdz:{ apd:0.15, rp:0.05 }, qrsScale:1.75,
+  mod:{ segdz:{ apd:0.30, rp:0.05 }, qrsScale:1.75,
         injZones:{ lvlat:{ apd:{ epi:1.55 }, rp:{ endo:1.35 } },
                    lvant:{ apd:{ epi:1.35 }, rp:{ endo:1.12 } },
                    lvinf:{ apd:{ epi:1.25 }, rp:{ endo:0.88 } } } } },
@@ -2548,11 +2553,12 @@ var RHYTHMS = [
   tags:['Giant symmetric T inversion','Long QT','Bradycardia','Prominent U'],
   desc:'Subarachnoid haemorrhage and other acute intracranial catastrophes drive a massive sympathetic discharge that deranges ventricular repolarisation directly. The T waves become enormous, deeply inverted, wide and strikingly symmetrical across most of the precordium, the QT stretches, U waves appear, and the rate usually falls. Troponin is often mildly raised and the wall motion can be abnormal, none of which means the coronaries are occluded.',
   pearl:'Deep symmetrical T inversion in a patient with a headache and a normal coronary story should move your attention from the chest to the head. Taking this to the catheter laboratory, or worse thrombolysing it, is the error to avoid &mdash; the bleed is intracranial.',
+  limit:'Known limit of this simulator: the T waves on this tracing are deeply inverted in V1 and V2, but only shallowly from V3 to V6. Real cerebral T waves are usually giant across most of the precordium.',
   feat:{ P:'Upright, uniform', PR:'180 ms', reg:'Regular' },
-  mod:{ tAmp:1.70, u:0.20,
-        injZones:{ lvant:{ apd:{ epi:1.85 } }, sept:{ apd:{ epi:1.75 } },
-                   lvlat:{ apd:{ epi:1.45 } }, lvinf:{ apd:{ epi:1.30 } },
-                   rv:{ apd:{ epi:1.55 } } } } },
+  mod:{ tAmp:0.98, u:0.20,   /* reset 25 Dec 2026 for the refitted heart, so the leads this card names still show it */
+        injZones:{ lvant:{ apd:{ epi:2.20, endo:0.80 } }, sept:{ apd:{ endo:1.97 } },
+                   lvlat:{ apd:{ epi:1.62, endo:0.94 } }, lvinf:{ apd:{ epi:0.57, endo:0.62 } },
+                   rv:{ apd:{ epi:1.84, endo:1.11 } } } } },
 
 { id:'longQT', g:'mimic', label:'Long QT syndrome', rate:62, rateTxt:'Often slow', tone:'danger',
   origin:'Delayed ventricular repolarisation',
@@ -2568,7 +2574,7 @@ var RHYTHMS = [
   desc:'The same outflow tract abnormality, expressed more weakly. The J point lifts, the ST segment dips and then rises again into an upright or biphasic T, tracing a saddle rather than a downward cove. A broad r&prime; sits at the start of it, and the width of that r&prime; at its base &mdash; the beta angle &mdash; is what separates a real saddleback from ordinary incomplete right bundle branch block.',
   pearl:'Type 2 is a suspicion, not a diagnosis. Only the coved type 1 pattern counts, so if the history warrants it the next step is to look for type 1 &mdash; leads moved up an interspace, an ECG during fever, or a sodium channel blocker challenge in a controlled setting.',
   feat:{ P:'Upright, uniform', PR:'170 ms', reg:'Regular' },
-  mod:{ injZones:{ rv:{ dome:{ epi:0.40 } }, sept:{ dome:{ epi:0.20 } } }, tAmp:0.95 } },
+  mod:{ regGain:1, injZones:{ rv:{ dome:{ epi:0.40 } }, sept:{ dome:{ epi:0.20 } } }, tAmp:0.95 } },
 
 { id:'brugada', g:'mimic', label:'Brugada type 1 (coved)', rate:70, rateTxt:'60&ndash;100', tone:'danger',
   origin:'Sodium channel dysfunction, RV outflow tract',
@@ -2578,7 +2584,7 @@ var RHYTHMS = [
   feat:{ P:'Upright, uniform', PR:'170 ms', reg:'Regular' },
   /* 4 Nov 2026: dome loss kept to the right ventricle and a small septal share (was 0.74 / 0.55), RV action potential longer (was 1.20),
      so the coved ST stays in V1-V2 with an inverted V1 T: 69 of 78 measurements in range of 19 real Brugada-HUCA ECGs with a baseline pattern (61 before) */
-  mod:{ injZones:{ rv:  { dome:{ epi:0.40 }, apd:{ epi:1.40 } },
+  mod:{ regGain:1, injZones:{ rv:  { dome:{ epi:0.40 }, apd:{ epi:1.40 } },
                    sept:{ dome:{ epi:0.10 }, apd:{ epi:1.20 } } }, tAmp:1.20 } },
 
 { id:'hyperK', g:'mimic', label:'Hyperkalaemia, moderate', rate:70, rateTxt:'60&ndash;100', tone:'danger',
@@ -2587,7 +2593,7 @@ var RHYTHMS = [
   desc:'Rising extracellular potassium makes the resting membrane less negative. Repolarisation accelerates first, giving tall narrow-based peaked T waves; then the atria stop depolarising and the P wave flattens; then conduction slows everywhere and the QRS broadens.',
   pearl:'The sequence is T waves, then P waves, then QRS &mdash; and the ECG changes correlate with the rate of rise, not the absolute number. A peaked T with a flattening P is calcium now, whatever the laboratory says later.',
   feat:{ P:'Flattened', PR:'Prolonged', reg:'Regular' },
-  mod:{ segOff:1, pScale:0.30, memb:{ rp:0, apd:0.62 }, tWidth:0.95, tAmp:1.55 } },
+  mod:{ segOff:1, regGain:1, pScale:0.30, memb:{ rp:0, apd:0.62 }, tWidth:0.95, tAmp:1.55 } },
 
 { id:'hyperKsev', g:'mimic', label:'Hyperkalaemia, severe', rate:58, rateTxt:'Slow', tone:'danger',
   origin:'Critical hyperkalaemia',
@@ -2595,7 +2601,7 @@ var RHYTHMS = [
   desc:'The atria are now electrically silent, and the QRS has widened so far that it merges with the T wave into a smooth undulating sine wave. This is the last pattern before ventricular fibrillation or asystole.',
   pearl:'A wide, slow, bizarre rhythm with no P waves in a dialysis patient is hyperkalaemia, not ventricular tachycardia, and calcium works in seconds. Give it before the potassium result comes back.',
   feat:{ P:'Absent', PR:'Not measurable', reg:'Regular' },
-  mod:{ segOff:1, pScale:0, memb:{ rp:0, apd:0.46 }, qrsStretch:2.10, tWidth:1.25 } },
+  mod:{ segOff:1, regGain:1, pScale:0, memb:{ rp:0, apd:0.46 }, qrsStretch:2.10, tWidth:1.25 } },
 
 { id:'hypoK', g:'mimic', label:'Hypokalaemia', rate:76, rateTxt:'60&ndash;100', tone:'warn',
   origin:'Low extracellular potassium',
@@ -2704,8 +2710,10 @@ function rotv(v,deg){
 /* on since 2.0.9: on the half of PTB-XL it was never fitted to it scores 94.8% against the region model's 94.0%
    (.claude/ptbxl-score.js --seg --half test); a rhythm it cannot yet draw faithfully sets segOff and keeps the region model */
 var SEGON = true;
-/* fitted to the normal 12-lead QRS of PTB-XL (.claude/ptbxl-score.js --seg) */
-var SEGV = { atr:0.120, bach:0.200, myo:0.0933, cross:0.0209, trans:0.0491, purk:0.2306, pmj:7.8829, ret:5.9823, xdiv:0.2521, rvtrab:2 };   /* along fibres, across them, across the wall */  /* cm/ms; ms */
+/* heart position, conduction and recovery refitted 24-25 Dec 2026 to real ECGs with LBBB protected (mesh-tools/preBL1.js); passed the one check on 980 kept-aside MIMIC ECGs */
+/* ventricular tachycardia keeps the conduction its circuit was set at: with the refitted speeds the lap was too fast (225/min) and too narrow */
+var SEGVVT = { atr:0.120, bach:0.200, myo:0.0933, cross:0.0209, trans:0.0491, purk:0.2306, pmj:7.8829, ret:5.9823, xdiv:0.2521, rvtrab:2 };
+var SEGV = { atr:0.120, bach:0.200, myo:0.1037124, cross:0.01895243, trans:0.03409897, purk:0.346836, pmj:7.8829, ret:5.9823, xdiv:0.2521, rvtrab:1.155751 };   /* along fibres, across them, across the wall */  /* cm/ms; ms */
 var SEGK = 0.0611;            /* dipole per unit voltage difference per cm^2 of boundary */
 /* A rhythm states its membrane changes once, for both engines. The
    region model reads a wall as a whole and needs them large; the mesh
@@ -2714,14 +2722,14 @@ var SEGK = 0.0611;            /* dipole per unit voltage difference per cm^2 of 
 var SEGDZ = { apd:1.0, rp:1.0, st:1.0 };
 var SEGDEADRET = 3.5042;        /* how much harder muscle finds it to enter a network whose bundle is cut */
 /* conduction refitted 27 Oct 2026 on the 1.5x mesh against PTB-XL measurements plus whole-beat QRS shape (mesh-tools/fits cmaRes15b) */
-var SEGARR = { lbb:1.4095, laf:1.0708, lpf:3.5474, rbb:17.5058 };   /* ms from QRS onset to each branch's exit */
+var SEGARR = { lbb:1.4095, laf:3.131299, lpf:2.206453, rbb:20.91313 };   /* ms from QRS onset to each branch's exit */
 var SEGAPDSLOPE = 0.2453;      /* each ms later activated, this many ms shorter */
 var SEGAPDK = 0.9800;          /* the first patch's action potential, against the region model's */
 /* each layer's action potential, as a fraction of the first one reached:
    the inner layers (and the right ventricle's face of the septum) last
    longer than the outer ones, and the apex less long than the base */
 /* refitted 22 Oct 2026 against PTB-XL measurements plus whole-beat shape (ST-T correlation with real median beats) */
-var SEGREP = { endo:{ lv:0.9891, rv:0.9860 }, rvs:0.9544, epi:{ rv:1.0085, lvant:0.9340, lvlat:1.0153, lvinf:1.0020, lvpost:0.9152 }, apex:0.1944, m:0.1414 };
+var SEGREP = { endo:{ lv:1.019841, rv:0.9519057 }, rvs:0.9025244, epi:{ rv:1.074342, lvant:1.049148, lvlat:0.9575966, lvinf:1.006133, lvpost:0.9550161 }, apex:0.1652311, m:0.2506112 };
 var SEGBEATS = [];
 
 /* The anatomy the mesh is built from, set from anatomy rather than fitted.
@@ -2731,7 +2739,7 @@ var SEGBEATS = [];
    the plane seen edge-on in the left anterior oblique view at lao degrees,
    facing the right ventricle forward and to the right; roll can turn it
    about the long axis but anatomy says it need not. */
-var MESHP = { resA:1.5, resL:1.5, atrK:1.4, pap:0, lung:0, rLat:0.3983, hLat:0.2948, ot:0.0987, rc:1.0047, ox:-0.9866, oy:0.6126, oz:0.7795, nl:4, nlr:2, helix:57.6764, af:39.9868, tilt:43.1679, roll:8.5207, lao:47.2146, L:6.5962, R:2.6508, H:0.905, HS:0.9149, HRV:0.255, BRV:0.9493, lvPurk:0.1360, rvPurk:0.0530, rvsPurk:0.0981, tan:0.95 };
+var MESHP = { resA:1.5, resL:1.5, atrK:1.4, pap:0, lung:0, rLat:0.3983, hLat:0.2948, ot:0.0987, rc:1.0047, ox:-1.768096, oy:-1.179891, oz:0.3994202, nl:4, nlr:2, helix:57.6764, af:26.47656, tilt:55.79319, roll:32.79998, lao:47.2146, L:6.5962, R:2.6508, H:0.905, HS:0.9149, HRV:0.255, BRV:0.9493, lvPurk:0.1706336, rvPurk:0.06884362, rvsPurk:0.1030325, tan:0.95 };
 var MESH = null;
 function buildMesh(){ MESH = (function(){
   var Q = MESHP, ca = Math.cos(Q.af*D2R), sa = Math.sin(Q.af*D2R), ct = Math.cos(Q.tilt*D2R), st = Math.sin(Q.tilt*D2R);
@@ -3182,8 +3190,8 @@ function segWeights(zone){
 ===================================================================== */
 var VTSCAR = { phi:150, half:42, s0:0.30, s1:0.78, slow:0.08 };   /* centre and half-width (deg), extent down the wall, channel speed factor */
 var SEGRE = {};
-function segEdgeDt(e, dead){
-  var V = SEGV, M = MESH, dt;
+function segEdgeDt(e, dead, V0){
+  var V = V0 || SEGV, M = MESH, dt;
   if (e.kind === 'myo'){ var vt = V.cross || V.myo; dt = e.c2 === undefined ? e.d/V.myo : e.d*Math.sqrt(e.c2/(V.myo*V.myo) + (1 - e.c2)/(vt*vt)); if (e.trab) dt /= (V.rvtrab || 1); }
   else if (e.kind === 'trans') dt = (e.tf || 2)*e.d/V.trans;
   else if (e.kind === 'atr') dt = e.d/V.atr;
@@ -3237,7 +3245,7 @@ function reentryPlan(){
     var ed = M.adj[k];
     for (i = 0; i < ed.length; i++){
       var e = ed[i], to = e.to; if (role[to] === 1 || to >= NC && M.purk[to - NC] && role[M.purk[to - NC].cell] === 1) continue;
-      var dt = segEdgeDt(e, null);
+      var dt = segEdgeDt(e, null, SEGVVT);
       if (role[k] === 2 && role[to] === 2) dt /= VTSCAR.slow;          /* down the channel, slowly */
       push(to, t + dt);
     }
@@ -3339,15 +3347,16 @@ function emitReentry(b, t, rr, sc){
 
 /* the time the wave reaches every patch, from wherever it was let in */
 /* LBBB only: extra ms before the moderator band's wave reaches the RV free wall, and how fast the wave crosses the wall */
-var SEGLBBB = { mod:0, trans:1, sept:null, s:0.5 };
+var SEGLBBB = { mod:30.38438, trans:0.8045556, sept:-13.74249, s:0.9787514 };
 function rvsEntry(){
   var M = MESH, best = -1, bd = Infinity;
   for (var i = 0; i < M.NC; i++){ var c = M.cells[i]; if (c.side !== 'rvs') continue; var d = Math.abs(c.s - SEGLBBB.s); if (d < bd){ bd = d; best = i; } }
   return best;
 }
 var SEGLPFLATE = -5.68;  /* ms added to the posterior fascicle when the anterior is cut (chosen on the fitting half with SEGXDEADA, 26 Oct 2026) */
-var SEGXDEADA = 0.5284;    /* the same, for a cut anterior fascicle only (LAFB): keeps its left axis (-17 deg on the 1.5x mesh) with QRS 107 ms */
-var SEGRVTRABBLK = 1;  /* RV trabecular speed factor when the right bundle is cut: the fast inner RV layer is fed by the right bundle, so with it cut the RV fills at muscle speed (24 Nov 2026, chosen on the fitting half: RBBB b.qrs 113 -> 143 ms. WARNING, 30 Nov 2026: b.qrs is the activation time; the tracing barely changed and is still too narrow) */
+var SEGXDEADA = 0.9318252;    /* the same, for a cut anterior fascicle only (LAFB); refitted 25 Dec 2026, the tracing's axis is +14 deg, a known limit */
+var SEGRBBX = 6.645563;  /* how much longer the wave takes to cross into the right side of the septum when the right bundle is cut */
+var SEGRVTRABBLK = 3.979474;  /* RV trabecular speed factor when the right bundle is cut: the fast inner RV layer is fed by the right bundle, so with it cut the RV fills at muscle speed (added 24 Nov 2026; refitted 25 Dec 2026 with SEGRBBX: RBBB QRS 120 ms on the tracing) */
 var SEGXDEAD = 0.9274; /* refitted 26 Oct 2026 (0.7 before). How well a cut fascicle's Purkinje net is refilled from the other one */
 function segSolve(sources, opt){
   var M = MESH, N = M.adj.length, T = new Float64Array(N), i;
@@ -3379,6 +3388,7 @@ function segSolve(sources, opt){
       else if (e.kind === 'pmj') dt = V.pmj;
       else { var pn = M.purk[e.to - M.NC];    /* a cut bundle's or fascicle's own fibres are hard to enter from the muscle */
         dt = (pn && (dead[pn.net] || dead[pn.div])) ? V.ret*SEGDEADRET : V.ret; }
+      if (dead.R && SEGRBBX !== 1 && k < M.NC && e.to < M.NC && M.cells[e.to].side === "rvs" && M.cells[k].side !== "rvs") dt *= SEGRBBX;
       dt *= str;
       if (t + dt < T[e.to]){ T[e.to] = t + dt; push(e.to, t + dt); }
     }
@@ -3683,6 +3693,25 @@ function emitAtrSeg(b, t, kind, sc, ps, planIn){
   b.arep = [b.pEnd + 0.02, b.pEnd + 0.18];
 }
 
+/* The panel's axis and QT, read from the drawn leads the way the checker reads a real ECG: the axis from the net QRS height
+   (tallest plus deepest) in I and aVF, and the T end where the steepest fall of the 12-lead T wave meets the baseline, plus 34 ms (wave-measure.js).
+   The mean heart vector and the last patch to recover, used until v2.0.33, can be far from what the tracing shows. */
+function segPanel(b, B, t, dur, t3, tEnd){
+  var NC = MESH.NC, bs = [B], tt, i, L, S12 = ['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6'];
+  function v(n){ var off = LEADIX[n]*NC, a = 0; for (var q = 0; q < NC; q++) if (_segV[q]) a += B.W[off + q]*_segV[q]; return a; }
+  var hi = [0,0], lo = [0,0];
+  for (tt = t; tt <= t + dur; tt += 0.002) if (segVm(tt, bs)) for (i = 0; i < 2; i++){ L = v(i ? 'aVF' : 'I'); if (L > hi[i]) hi[i] = L; if (L < lo[i]) lo[i] = L; }
+  b.axis = Math.atan2(hi[1] + lo[1], hi[0] + lo[0])/D2R;
+  var mag = [], pk = 0, best = 0, bi, h = 0.008;
+  for (tt = t + dur + 0.04; tt <= tEnd + 0.05; tt += h){
+    var m = 0; if (segVm(tt, bs)) for (i = 0; i < 12; i++){ L = v(S12[i]); m += L*L; }
+    mag.push(Math.sqrt(m)); if (mag[mag.length-1] > mag[pk]) pk = mag.length - 1;
+  }
+  bi = pk;
+  for (i = pk + 1; i < mag.length - 1; i++) if (mag[i-1] - mag[i+1] > best){ best = mag[i-1] - mag[i+1]; bi = i; }
+  b.qt = best > 0 ? (dur + 0.04 + h*(bi + mag[bi]/(best/2)))*1000 + 34 : (tEnd - t)*1000;
+}
+
 function emitSeg(b, t, mode, rr, sc, planIn, liveIn){
   var MOD = curMod(), M = MESH, NC = M.NC, i;
   var str = MOD.qrsStretch || 1;
@@ -3739,11 +3768,9 @@ function emitSeg(b, t, mode, rr, sc, planIn, liveIn){
   for (var k in plan.heart){ var h = plan.heart[k]; if (h) b.heart[k] = [t + h[0]/1000, t + h[1]/1000]; }
   if (plan.block) b.blockAt = plan.block;
   if (plan.block2) b.blockAt2 = plan.block2;
-  /* the frontal axis, from the mean QRS vector */
-  var D = [0,0,0], o = [0,0,0];
-  for (var tt = t; tt <= t + plan.dur/1000; tt += 0.002){ segDip(tt, o, [B]); D[0] += o[0]; D[1] += o[1]; D[2] += o[2]; }
-  b.axis = Math.atan2(D[1], D[0])/D2R;
-  b.tT = [t3, tEnd]; b.vrep = [t3, tEnd]; b.qt = (tEnd - t)*1000;
+  var o = [0,0,0], tt;
+  b.tT = [t3, tEnd]; b.vrep = [t3, tEnd];
+  segPanel(b, B, t, plan.dur/1000, t3, tEnd);
   /* the U wave follows the T wave, not the QRS: tallest where the T is, in V2 and V3 */
   if (MOD.u){ var TV = [0,0,0]; for (tt = t3; tt <= tEnd; tt += 0.005){ segDip(tt, o, [B]); TV[0] += o[0]; TV[1] += o[1]; TV[2] += o[2]; }
     pushAct(tEnd + 0.030, tEnd + 0.030 + 0.150*rs, nrm(TV), MOD.u, 0); }
@@ -4556,7 +4583,7 @@ var _src = [[0,0,0],[0,0,0],[0,0,0]];
 function leadOf(Ld, src){
   var v = 0;
   for (var q=0;q<src.length;q++){ var a = Ld.axs[q], S = src[q]; v += S[0]*a[0] + S[1]*a[1] + S[2]*a[2]; }
-  return v*Ld.g*GAIN;
+  return v*Ld.g*GAIN*(curMod().regGain ? GAINREG : 1);
 }
 
 var _o=[0,0,0];
@@ -6665,8 +6692,14 @@ function openRhythmInfo(id){
    CHANGELOG
    Newest first. Kept in the file so the tool carries its own history.
 ===================================================================== */
-var APPVER = '2.0.33';
+var APPVER = '2.0.34';
 var CHANGELOG = [
+ { v:'2.0.34', d:'25 Dec 2026', t:'Tracings closer to real ECGs; RBBB now 120 ms wide', li:[
+   '<b>Heart position, conduction and recovery refitted to real ECGs.</b> The new settings were then checked once on 980 real ECGs kept aside for this, and met all 23 limits set beforehand. Over 12 rhythms, QRS shape agreement rose from 0.78 to 0.85, ST-T shape from 0.64 to 0.77, and measurements in the real range from 91% to 98%. The Accuracy page has the details.',
+   '<b>Right bundle branch block now looks like one.</b> The QRS is about 120 ms (it was 82 ms), with a taller R&prime; and an inverted T in V1 and a broad S in I and V6. The narrow-QRS notes are gone from the three RBBB cards.',
+   '<b>The axis in LAFB, LPFB and both bifascicular patterns is still wrong,</b> and in three of the four it is further off than before. The notes on the cards give the new values.',
+   '<b>STEMIs, Wellens, pericarditis, LVH and VT were adjusted</b> to the refitted heart so that the leads named on their cards still show the change. Cerebral T waves are now shallow from V3 to V6; the card says so. These rhythms were not part of the check on the 980 ECGs.',
+   '<b>Axis and QT in the measurements panel are now read from the drawn leads,</b> not from the model&rsquo;s timing, so they match the tracing.' ] },
  { v:'2.0.33', d:'24 Dec 2026', t:'Same look as the other MED Library apps (no change to the tracing)', li:[
    '<b>A Details button in each section.</b> The page opens with the rhythm, its key features, the 12 leads and the strip. Tap Details in a section for more: the write-up, 1, 15 or 17 leads, the ladder diagram and calipers help, or the measurements under the heart. The Controls button beside the rhythm holds speed, rate, step and reset. What you open is remembered.',
    '<b>New layout, like the other apps.</b> Six coloured buttons at the top open the leads, rhythm strip, interventions, heart, quiz and accuracy page. The 12 leads and the rhythm strip now come before the heart drawing. The long notes at the bottom are folded.',
@@ -6877,26 +6910,33 @@ function openAccuracy(){
   var A = ACCURACY, rows = A.groups.map(function(g){ var p = 100*g[1]/g[2];
     return '<tr><td>' + g[0] + '</td><td class="acc-n">' + g[1] + ' / ' + g[2] + '</td><td class="acc-n">' + p.toFixed(0) + '%</td></tr>'; }).join('');
   var html = '<p class="m-eyebrow">Validation</p><h2>How close to real ECGs?</h2>' +
-    '<p class="m-sub">No valid measurement score at the moment (v' + APPVER + ')</p>' +
+    '<p class="m-sub">Last independent check: 25 Dec 2026 (v2.0.34)</p>' +
+    '<p><b>Checked once on 980 real ECGs kept aside.</b> The settings of v2.0.34 were tested one time on 980 MIMIC-IV-ECG recordings that had not been used to build or choose them. All 23 limits set beforehand were met. Average over 12 rhythms (sinus rhythm, bradycardia, tachycardia and arrhythmia, first-degree AV block, AF at two rates, flutter, RBBB, LBBB, LAFB, RBBB + LAFB), against v2.0.33:</p>' +
+    '<table class="acc-t"><tr><th>980 kept-aside ECGs</th><th class="acc-n">v2.0.33</th><th class="acc-n">v2.0.34</th></tr>' +
+    '<tr><td>QRS shape agreement (1 = identical)</td><td class="acc-n">0.78</td><td class="acc-n">0.85</td></tr>' +
+    '<tr><td>ST-T shape agreement</td><td class="acc-n">0.64</td><td class="acc-n">0.77</td></tr>' +
+    '<tr><td>Measurements in the real range</td><td class="acc-n">91%</td><td class="acc-n">98%</td></tr></table>' +
+    '<p style="margin-top:12px">Meeting the limits does not make every feature right: the fascicular-block axes are still wrong (see Known limits). Those 980 ECGs are now used up, so a later version needs new ones. The other rhythms were not part of this check.</p>' +
     '<div class="m-pearl"><p class="h">Measurement scores withdrawn on 30 Nov 2026</p><p>The scores below did not measure the simulated QRS on the tracing. They used the model&rsquo;s activation time, which also set where the waves, ST, T and axes were measured. The rate, PR and start of the QRS also came from the model. <b>They do not show how closely the tracing matches real ECGs</b> and are kept only as a record. The whole-beat shape scores do not have this problem, but they are development scores too.</p></div>' +
     '<p><b>Old scores (withdrawn):</b> ' + A.pct.toFixed(1) + '% of measurements in range with the tolerance below (' + A.ok + ' of ' + A.n + ', v' + A.ver + '); ' + (100*A.strict/A.n).toFixed(1) + '% without it (' + A.strict + ').</p>' +
     '<p><b>How they were calculated.</b> Each rhythm with a matching group in <b>PTB-XL</b> (21,799 clinical 12-lead ECGs, measured by the GE 12SL program) was compared with those ECGs: P, Q, R, S, R&prime;, ST and T in every lead, plus rate, PR, QRS, QT and axes. A measurement counts as a match when it falls between the 5th and 95th percentile of the real group, <b>plus a tolerance</b>: 0.05 mV for wave heights, 8 ms for intervals (QTc included) and 3 bpm for rate. An axis matches if it is no further from the real median than the more distant of the 5th and 95th percentiles. For P, Q, S and R&prime; waves, an absent wave matches unless more than 90% of real ECGs have it; a wave that is present needs at least 10% of real ECGs to have it, and its height is compared only with those ECGs. The 95.0% score removes the tolerance but keeps the rules for axes and for waves that are present or absent.</p>' +
     '<p><b>They were development scores too, not an independent test.</b> Settings are tuned on half of PTB-XL (even ECG numbers) and this score comes from the other half. That half has been scored many times, and its misses were used to choose what to fix in v2.0.28, so the score is probably optimistic. The halves were split by ECG number, not by patient, so 14.5% of test-half ECGs come from patients who are also in the fitting half. The Challenge 2021 score below has also been used to choose a setting, and its real ECGs are measured with different code from the simulated ones. A new set of ECGs, kept for release checks only, is still needed.</p>' +
     '<table class="acc-t"><tr><th>Rhythm group</th><th class="acc-n">Old match (withdrawn)</th><th class="acc-n"></th></tr>' + rows + '</table>' +
     '<p style="margin-top:12px"><b>Rhythms PTB-XL lacks (old scores, withdrawn).</b> ' + A.c21.rhythms + ' rhythm groups (early repolarisation, atrial tachycardia, atrial and ventricular pacing, PVCs, junctional, VT, second- and third-degree AV block, Mobitz I, Brugada type 1) are checked against 1,274 recordings from the PhysioNet/CinC Challenge 2021 and 19 from Brugada-HUCA, measured by this project&rsquo;s own wave measurer (unreliable for pacing and some wide-QRS rhythms, see Known limits): ' + A.c21.ok + ' of ' + A.c21.n + ' measurements in range (' + (100*A.c21.ok/A.c21.n).toFixed(1) + '%). P amplitude and PR are not yet scored there. Rate-controlled AF is checked on PTB-XL (90 of 90 in range; 88 before the QT checker changed in v2.0.28), and VF on its signal: its dominant frequency and amplitude fall inside the range of 68 real recordings.</p>' +
-    '<p><b>Whole-beat shape.</b> Each rhythm&rsquo;s simulated beat is also compared, lead by lead, with the median of real PTB-XL beats: on the same test half the shape correlation averages ' + A.shape.qrs.toFixed(2) + ' for the QRS and ' + A.shape.stt.toFixed(2) + ' for the ST-T across 11 rhythms (1 would be identical).</p>' +
+    '<p><b>Whole-beat shape.</b> Each rhythm&rsquo;s simulated beat is also compared, lead by lead, with the median of real PTB-XL beats: on the same test half the shape correlation averages ' + A.shape.qrs.toFixed(2) + ' for the QRS and ' + A.shape.stt.toFixed(2) + ' for the ST-T across 11 rhythms (1 would be identical; v2.0.30).</p>' +
     '<p class="m-eyebrow" style="margin-top:14px">Known limits</p><ul>' +
-    '<li><b>RBBB is too narrow on the tracing.</b> Its visible QRS ends at about 85&ndash;90 ms, not 120 ms or more. RBBB + LAFB also has only small late deflections. RBBB + LPFB is also too narrow, and RBBB + LAFB is about 100 ms. WPW may also be too narrow, but this is not confirmed. <b>Activation time (model)</b> is not a QRS width. Delaying the right ventricle within the times found by human mapping (Fantoni 2005; Durrer 1970) widened RBBB to only about 105&ndash;110 ms, so the cause is probably the model&rsquo;s small right ventricle. The RBBB cards now say so.</li>' +
+    '<li><b>RBBB</b> now measures about 120 ms on the tracing, and about 124 ms with LAFB or LPFB. That is only just at the 120 ms that defines complete RBBB; many real ones are wider. WPW may be too narrow (about 75 ms), but this is not confirmed. <b>Activation time (model)</b> is not a QRS width.</li>' +
     '<li><b>Our measuring program is unreliable for some ECGs.</b> Its QRS differed from the ECG machine&rsquo;s by more than 30 ms in 24 of 43 ventricular pacing ECGs, 66 of 149 RBBB, 5 of 16 RBBB + LPFB, 30 of 150 RBBB + LAFB, 3 of 20 WPW and 10 of 150 LBBB (0&ndash;2% of each other rhythm). Data: MIMIC-IV-ECG v1.0 (Gow et al., PhysioNet 2023, <a href="https://doi.org/10.13026/4nqg-sb35" target="_blank" rel="noopener">doi:10.13026/4nqg-sb35</a>, ODbL 1.0); PhysioNet (Pollard et al., Nature Health 2026, <a href="https://doi.org/10.1038/s44360-026-00096-z" target="_blank" rel="noopener">doi:10.1038/s44360-026-00096-z</a>). The app contains no MIMIC ECGs or patient data.</li>' +
     '<li><b>In-range percentages and scores out of 858 in the points below use the old, withdrawn method.</b></li>' +
     '<li><b>26 rhythms have no real reference yet</b> (AVRT, AIVR, Mobitz II, torsades, Brugada type 2, hyperkalaemia, pericarditis, PE, Wellens, RV, posterior and lateral MI, hypothermia and others). They are drawn from physiology but not yet checked against real recordings.</li>' +
     '<li><b>Brugada type 1</b> is checked on only 19 real recordings, all of which were used to choose its settings, so its 88% is optimistic. The dataset does not separate type 1 from type 2.</li>' +
-    '<li><b>The axis is wrong in all four fascicular-block patterns.</b> Measured on the tracing, it is about 0&deg; in LAFB and in RBBB + LAFB (it should be &minus;45&deg; to &minus;90&deg;), about +35&deg; in LPFB and about +55&deg; in RBBB + LPFB (it should be +90&deg; to +180&deg;; Surawicz et al., AHA/ACCF/HRS 2009). The axis in the panel uses the model&rsquo;s activation time, so it differs by up to about 35&deg;. The four cards now say so.</li>' +
+    '<li><b>The axis is wrong in all four fascicular-block patterns.</b> It is about +15&deg; in LAFB and +40&deg; in RBBB + LAFB (it should be &minus;45&deg; to &minus;90&deg;), about +20&deg; in LPFB and +60&deg; in RBBB + LPFB (it should be +90&deg; to +180&deg;; Surawicz et al., AHA/ACCF/HRS 2009). In LAFB, RBBB + LAFB and LPFB it is further off than in v2.0.33. Attempts to correct it made other rhythms worse. The four cards say so.</li>' +
+    '<li><b>Nine rhythms were adjusted by hand in v2.0.34</b> after the heart was refitted, to keep the leads their cards name: the anterior, inferior, lateral and posterior STEMIs, Wellens, pericarditis, LVH, cerebral T waves and VT. They were compared with v2.0.33, not with new real ECGs. Cerebral T waves are now too shallow from V3 to V6.</li>' +
     '<li><b>LBBB</b> shows a small notch in V1 and V4; notched LBBB complexes do occur, but this one comes from the model.</li>' +
-    '<li><b>Right-ventricular start</b> is about 16&ndash;20&nbsp;ms after the first left-ventricular activation; Durrer&rsquo;s isolated human hearts (1970) report 5&ndash;10&nbsp;ms. Moving it earlier matched Durrer but lowered the Challenge 2021 and Brugada-HUCA score from 844 to 818 of 858 (V3 amplitudes and II and aVF R&prime;), so the surface-ECG fit was kept. Only the abstract of Durrer was available, and isolated hearts conduct faster than hearts in the body.</li>' +
+    '<li><b>Right-ventricular start</b> is about 20&ndash;22&nbsp;ms after the first left-ventricular activation; Durrer&rsquo;s isolated human hearts (1970) report 5&ndash;10&nbsp;ms. Moving it earlier matched Durrer but lowered the Challenge 2021 and Brugada-HUCA score from 844 to 818 of 858 (V3 amplitudes and II and aVF R&prime;), so the surface-ECG fit was kept. Only the abstract of Durrer was available, and isolated hearts conduct faster than hearts in the body.</li>' +
     '<li><b>CT heart</b> is one patient&rsquo;s anatomy, and the simulator&rsquo;s own mesh is smaller and simpler, so only part of it can be coloured (left ventricle 83%, left atrium 63%, right atrium and ventricle 46%, aorta none). It is a picture only and does not feed the tracing.</li>' +
     '<li><b>Heart size.</b> The mesh is smaller than 20 real CT hearts (Rodero 2021): left ventricle 6.6 cm long against 8.6 &plusmn; 0.7 cm, and a right ventricle about a quarter as deep. Refits that forced real sizes (also the mean of all 20 hearts, with and without the original wall direction) did worse (best mean-heart score checked: 95.8% in range on the test half, against 98.1% for the model at the time, v2.0.26). One real heart run through the simulator&rsquo;s lead vectors gives a leftward frontal axis (about +10&deg;) but V1&ndash;V3 R waves too tall (R/(R+S) about 0.6 against 0.15 in the simulator). Changes to activation and heart position did not fix this, but only one heart was tested. A torso model with blood and lungs was also tried, but its reference electrode was not valid. None of these is ruled out as the cause.</li>' +
-    '<li>QRS shape agreement is weakest in LBBB (correlation 0.51), RBBB (0.55) and RBBB with LAFB (0.55).</li>' +
+    '<li>QRS shape agreement is still low in LBBB (0.58 on the 980 kept-aside ECGs).</li>' +
     '<li>The simulator shows one typical patient per rhythm; real ECGs vary from person to person.</li></ul>';
   openModal(html, 'var(--acc)');
 }
