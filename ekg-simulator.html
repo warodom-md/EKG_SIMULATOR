@@ -3130,9 +3130,8 @@ var RHYTHMS = [
   tags:['Giant symmetric T inversion','Long QT','Bradycardia','Prominent U'],
   desc:'Subarachnoid haemorrhage and other acute intracranial catastrophes drive a massive sympathetic discharge that deranges ventricular repolarisation directly. The T waves become enormous, deeply inverted, wide and strikingly symmetrical across most of the precordium, the QT stretches, U waves appear, and the rate usually falls. Troponin is often mildly raised and the wall motion can be abnormal, none of which means the coronaries are occluded.',
   pearl:'Deep symmetrical T inversion in a patient with a headache and a normal coronary story should move your attention from the chest to the head. Taking this to the catheter laboratory, or worse thrombolysing it, is the error to avoid &mdash; the bleed is intracranial.',
-  limit:'Known limit of this simulator: the T waves on this tracing are deeply inverted in V1 and V2, but only shallowly from V3 to V6. Real cerebral T waves are usually giant across most of the precordium.',
   feat:{ P:'Upright, uniform', PR:'180 ms', reg:'Regular' },
-  mod:{ tAmp:0.98, u:0.20,   /* reset 25 Dec 2026 for the refitted heart, so the leads this card names still show it */
+  mod:{ tAmp:0.83, u:0.20, tinv:{ v:[-0.693,-0.266,0.67], a:1.11, t0:0.08, t1:0.76 },   /* 2 Jan 2027: the mesh alone could not invert V1-V6 together, so a symmetric inverted T is added (tinv) */
         injZones:{ lvant:{ apd:{ epi:2.20, endo:0.80 } }, sept:{ apd:{ endo:1.97 } },
                    lvlat:{ apd:{ epi:1.62, endo:0.94 } }, lvinf:{ apd:{ epi:0.57, endo:0.62 } },
                    rv:{ apd:{ epi:1.84, endo:1.11 } } } } },
@@ -4351,6 +4350,8 @@ function emitSeg(b, t, mode, rr, sc, planIn, liveIn){
   /* the U wave follows the T wave, not the QRS: tallest where the T is, in V2 and V3 */
   if (MOD.u){ var TV = [0,0,0]; for (tt = t3; tt <= tEnd; tt += 0.005){ segDip(tt, o, [B]); TV[0] += o[0]; TV[1] += o[1]; TV[2] += o[2]; }
     pushAct(tEnd + 0.030, tEnd + 0.030 + 0.150*rs, nrm(TV), MOD.u, 0); }
+  /* tinv: a symmetric inverted T added by hand where the mesh cannot invert every chest lead together (cerebral T) */
+  if (MOD.tinv) pushAct(t + MOD.tinv.t0, t + MOD.tinv.t1, nrm(MOD.tinv.v), MOD.tinv.a, 0);
   if (spikeMode() && spikeMode().indexOf('v') >= 0){ pushSpike(t); b.paced = 'v'; }
 }
 
@@ -7271,9 +7272,11 @@ function openRhythmInfo(id){
 ===================================================================== */
 var APPVER = '2.0.36';
 var CHANGELOG = [
- { v:'2.0.36', d:'2 Jan 2027', t:'Thai screens (no change to the tracing)', li:[
+ { v:'2.0.36', d:'2 Jan 2027', t:'Thai screens; deeper cerebral T waves', li:[
    'A \u0e44\u0e17\u0e22 / EN button turns the buttons, findings, treatment responses and bedside notes to Thai.',
-   'Rhythm names, the mechanism explanations, drug and method notes and older update notes stay in English.' ] },
+   'Rhythm names, the mechanism explanations, drug and method notes and older update notes stay in English.',
+   '<b>Cerebral T waves are now deeply inverted from V2 to V6,</b> smooth and wide, with a long QT. Before, they were shallow from V3 to V6.',
+   'This deep T wave is added by hand as one symmetric wave, not produced by the heart model. It is for teaching the pattern and was not checked against real ECGs. No other tracing changed.' ] },
  {v:"2.0.35",d:'1 Jan 2027',t:"Title header colour",li:["The title header now has a soft colour for the app’s topic."]},
 { v:'2.0.34', d:'25 Dec 2026', t:'Tracings closer to real ECGs; RBBB now 120 ms wide', li:[
    '<b>Heart position, conduction and recovery refitted to real ECGs.</b> The new settings were then checked once on 980 real ECGs kept aside for this, and met all 23 limits set beforehand. Over 12 rhythms, QRS shape agreement rose from 0.78 to 0.85, ST-T shape from 0.64 to 0.77, and measurements in the real range from 91% to 98%. The Accuracy page has the details.',
@@ -7491,7 +7494,7 @@ function openAccuracy(){
   var A = ACCURACY, rows = A.groups.map(function(g){ var p = 100*g[1]/g[2];
     return '<tr><td>' + g[0] + '</td><td class="acc-n">' + g[1] + ' / ' + g[2] + '</td><td class="acc-n">' + p.toFixed(0) + '%</td></tr>'; }).join('');
   var html = '<p class="m-eyebrow">Validation</p><h2>How close to real ECGs?</h2>' +
-    '<p class="m-sub">Last independent check: 25 Dec 2026 (v2.0.34)</p>' +
+    '<p class="m-sub">Last independent check: 25 Dec 2026 (v2.0.34). The 12 rhythms checked have not changed since.</p>' +
     '<p><b>Checked once on 980 real ECGs kept aside.</b> The settings of v2.0.34 were tested one time on 980 MIMIC-IV-ECG recordings that had not been used to build or choose them. All 23 limits set beforehand were met. Average over 12 rhythms (sinus rhythm, bradycardia, tachycardia and arrhythmia, first-degree AV block, AF at two rates, flutter, RBBB, LBBB, LAFB, RBBB + LAFB), against v2.0.33:</p>' +
     '<table class="acc-t"><tr><th>980 kept-aside ECGs</th><th class="acc-n">v2.0.33</th><th class="acc-n">v2.0.34</th></tr>' +
     '<tr><td>QRS shape agreement (1 = identical)</td><td class="acc-n">0.78</td><td class="acc-n">0.85</td></tr>' +
@@ -7512,7 +7515,7 @@ function openAccuracy(){
     '<li><b>26 rhythms have no real reference yet</b> (AVRT, AIVR, Mobitz II, torsades, Brugada type 2, hyperkalaemia, pericarditis, PE, Wellens, RV, posterior and lateral MI, hypothermia and others). They are drawn from physiology but not yet checked against real recordings.</li>' +
     '<li><b>Brugada type 1</b> is checked on only 19 real recordings, all of which were used to choose its settings, so its 88% is optimistic. The dataset does not separate type 1 from type 2.</li>' +
     '<li><b>The axis is wrong in all four fascicular-block patterns.</b> It is about +15&deg; in LAFB and +40&deg; in RBBB + LAFB (it should be &minus;45&deg; to &minus;90&deg;), about +20&deg; in LPFB and +60&deg; in RBBB + LPFB (it should be +90&deg; to +180&deg;; Surawicz et al., AHA/ACCF/HRS 2009). In LAFB, RBBB + LAFB and LPFB it is further off than in v2.0.33. Attempts to correct it made other rhythms worse. The four cards say so.</li>' +
-    '<li><b>Nine rhythms were adjusted by hand in v2.0.34</b> after the heart was refitted, to keep the leads their cards name: the anterior, inferior, lateral and posterior STEMIs, Wellens, pericarditis, LVH, cerebral T waves and VT. They were compared with v2.0.33, not with new real ECGs. Cerebral T waves are now too shallow from V3 to V6.</li>' +
+    '<li><b>Nine rhythms were adjusted by hand in v2.0.34</b> after the heart was refitted, to keep the leads their cards name: the anterior, inferior, lateral and posterior STEMIs, Wellens, pericarditis, LVH, cerebral T waves and VT. They were compared with v2.0.33, not with new real ECGs. In v2.0.36 the deep inverted T of cerebral T waves is added by hand as one symmetric wave, because the heart model alone could not invert all the chest leads together.</li>' +
     '<li><b>LBBB</b> shows a small notch in V1 and V4; notched LBBB complexes do occur, but this one comes from the model.</li>' +
     '<li><b>Right-ventricular start</b> is about 20&ndash;22&nbsp;ms after the first left-ventricular activation; Durrer&rsquo;s isolated human hearts (1970) report 5&ndash;10&nbsp;ms. Moving it earlier matched Durrer but lowered the Challenge 2021 and Brugada-HUCA score from 844 to 818 of 858 (V3 amplitudes and II and aVF R&prime;), so the surface-ECG fit was kept. Only the abstract of Durrer was available, and isolated hearts conduct faster than hearts in the body.</li>' +
     '<li><b>CT heart</b> is one patient&rsquo;s anatomy, and the simulator&rsquo;s own mesh is smaller and simpler, so only part of it can be coloured (left ventricle 83%, left atrium 63%, right atrium and ventricle 46%, aorta none). It is a picture only and does not feed the tracing.</li>' +
